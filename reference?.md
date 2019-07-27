@@ -5,6 +5,7 @@ Some links that @mroutis thought they were cool and relevant to DVC (this is a q
 - [difference between mtime and ctime](https://www.quora.com/What-is-the-difference-between-mtime-atime-and-ctime)
 - [data storage](https://en.wikipedia.org/wiki/Computer_data_storage)
 - [Content-addresable Storage](https://en.wikipedia.org/wiki/Content-addressable_storage)
+- [debunking make](https://github.com/SCons/scons/wiki/FromMakeToScons)
 
 - [git from bottom up, might be interesting a DVC from bottom up](http://ftp.newartisans.com/pub/git.from.bottom.up.pdf)
 
