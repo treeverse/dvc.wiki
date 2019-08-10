@@ -1,1 +1,1 @@
-Welcome to the dvc wiki!
+Welcome to the DVC wiki!
