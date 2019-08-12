@@ -12,4 +12,4 @@
 8. Go to https://github.com/iterative/homebrew-dvc/blob/master/Casks/dvc.rb, update `version` and name your commit as `cask: update to 0.54.3`.
 9. Go to https://github.com/iterative/lambda-latest-version/blob/master/lambda_function.py, update dvc version and name your commit as `lambda: update to 0.54.3`. Travis will deploy to aws automatically.
 10. Our deb and rpm repos will be updated automatically by travis once a day based on dvc.org/latest.
-11. Conda bots will automatically create a PR in [dvc-feedstock](https://github.com/conda-forge/dvc-feedstock) when dvc is updated on pypi. Be sure to follow the instructions in the PR before merging it.
+11. Conda bots will automatically create a PR in [dvc-feedstock](https://github.com/conda-forge/dvc-feedstock) when dvc is updated on pypi. Be sure to follow the instructions in the PR before merging it. For additional info see https://github.com/iterative/dvc/wiki/Maintenance-of-Anaconda-package-in-conda-forge-channel
