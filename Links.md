@@ -22,6 +22,7 @@ Other projects:
 - [Git-annex](https://git-annex.branchable.com/)
 - [Git-LFS](https://git-lfs.github.com/)
 - [Attaca](https://github.com/sdleffler/attaca)
+- [Dagster](https://medium.com/@schrockn/introducing-dagster-dbd28442b2b7)
 
 
 **Other stuff / notes / observations**:
