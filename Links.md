@@ -1,5 +1,6 @@
 Some links that @mroutis thought they were cool and relevant to DVC (this is a quick dump to share, might not be that useful, who knows):
 
+- [git for windows - symlinks](https://github.com/git-for-windows/git/wiki/Symbolic-Links)
 - [gnu coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.pdf#Common%20options)
 - [dependency graph](https://en.wikipedia.org/wiki/Dependency_graph)
 - [mtime](https://apenwarr.ca/log/20181113)
