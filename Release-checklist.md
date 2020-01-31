@@ -9,7 +9,6 @@
 5. Travis will deploy packages to pypi and binary packages to the corresponding github release page automatically if all tests and pkg builds pass.
 6. Update https://github.com/Homebrew/homebrew-core/blob/master/Formula/dvc.rb . Don't forget to update sha256. Proceed to the next step only after the PR is merged!
 7. Go to https://github.com/iterative/dvc.org/blob/master/src/DownloadButton/index.js and update `downloadlinks`. Name your commit as `download: update to 0.54.3`.
-8. Go to https://github.com/iterative/homebrew-dvc/blob/master/Formula/dvc.rb, update `url` and name your commit as `formula: update to 0.54.3`.
-9. Go to https://github.com/iterative/lambda-latest-version/blob/master/lambda_function.py, update dvc version and name your commit as `lambda: update to 0.54.3`. Travis will deploy to aws automatically.
-10. Our deb and rpm repos will be updated automatically by travis once a day based on dvc.org/latest.
-11. Conda bots will automatically create a PR in [dvc-feedstock](https://github.com/conda-forge/dvc-feedstock) when dvc is updated on pypi. Be sure to follow the instructions in the PR before merging it. For additional info see https://github.com/iterative/dvc/wiki/Maintenance-of-Anaconda-package-in-conda-forge-channel
+8. Go to https://github.com/iterative/lambda-latest-version/blob/master/lambda_function.py, update dvc version and name your commit as `lambda: update to 0.54.3`. Travis will deploy to aws automatically.
+9. Our deb and rpm repos will be updated automatically by travis once a day based on dvc.org/latest.
+10. Conda bots will automatically create a PR in [dvc-feedstock](https://github.com/conda-forge/dvc-feedstock) when dvc is updated on pypi. Be sure to follow the instructions in the PR before merging it. For additional info see https://github.com/iterative/dvc/wiki/Maintenance-of-Anaconda-package-in-conda-forge-channel
