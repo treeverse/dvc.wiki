@@ -18,6 +18,6 @@
 1. request a new channel version-prefix (aka track) at https://forum.snapcraft.io/t/track-request-for-dvc/17735 (e.g. `v2`)
     + otherwise attempting to `snapcraft release --channel=v2` will fail
 1. create a new legacy-dev git branch (e.g. `1.x-dev`)
-1. (optional) give a warning message: cherry-pick 6f0a05adb45526a7334f438b964e7dd4b9b64798. Wait ~30 days before continuing to the next step
+1. (optional) give a warning message: cherry-pick [dvc@6f0a05ad](https://github.com/iterative/dvc/commit/6f0a05adb45526a7334f438b964e7dd4b9b64798). Wait ~30 days before continuing to the next step
     + the idea is to warn & give 2 options: opt-in now, or opt-out permanently. Both options will suppress the warning. Ignoring the warning will result in an auto-upgrade in 30 days
 1. uncomment the `echo "unset SNAP_CHANNEL" >>env.sh` line in `scripts/ci/before_install.sh`
