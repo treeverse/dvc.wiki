@@ -17,6 +17,8 @@ $ dvc config core.experiments true
 
 ## Usage
 
+### repro
+
 * `dvc repro -e/--experiment` - creates a new experiment.
     * Experiment is derived from the current HEAD commit in the user's repo and contains any changes in the user's current workspace.
     * Experiment will be reproduced, and the results will be checked out into the user's workspace. For `--no-exec`-like behavior, see the `--queue` option.
@@ -24,6 +26,8 @@ $ dvc config core.experiments true
     * Queued experiments are listed in the `dvc exp show` table and denoted with `*`
 * `dvc repro --run-all` will run all experiments currently in the queue
 * `-j/--jobs` can be used in conjunction with `--run-all` to run queued experiments in parallel, currently defaults to 1 (run sequentially).
+
+### experiments
 
 * `dvc experiments show` - show experiment table. By default, table includes the user's workspace, the current HEAD commit and any experiments derived from HEAD. `--all-commits/--all-tags/--all-branches` can be used to display more experiments.
 * `dvc experiments diff` - diff 2 experiments. Currently just concats the output from `dvc metrics diff` and `dvc plots diff`.
