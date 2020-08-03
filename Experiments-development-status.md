@@ -33,4 +33,6 @@ $ dvc config core.experiments true
 
 ## Known issues
 
-See https://github.com/iterative/dvc/labels/experiments
+* [#4289](https://github.com/iterative/dvc/issues/4289) - uncommitted workspace changes may be lost during experiment checkout. This may result in experiments feature related changes to `.gitignore` or `.dvc/config` being lost.
+
+See also: https://github.com/iterative/dvc/labels/experiments
