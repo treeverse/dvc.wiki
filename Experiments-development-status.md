@@ -25,7 +25,7 @@ $ dvc config core.experiments true
 * `dvc repro --experiment --queue` - creates an experiment based on the current changes in user's workspace, but does not reproduce it. Experiment will be added to the queue for future execution (via `--run-all`).
     * Queued experiments are listed in the `dvc exp show` table and denoted with `*`
 * `dvc repro --run-all` will run all experiments currently in the queue
-* `-j/--jobs` can be used in conjunction with `--run-all` to run queued experiments in parallel, currently defaults to 1 (run sequentially).
+* `-j/--jobs` can be used in conjunction with `--run-all` to run queued experiments in parallel (on the user's local machine), currently defaults to 1 (run sequentially).
 
 ### experiments
 
