@@ -1,0 +1,36 @@
+This page reflects the current (available in master) status of the in-development experiments feature.
+Related to https://github.com/iterative/dvc/issues/2799
+
+**Note: This is an experimental feature under active development. It should not be used in production environments.**
+
+Behavior and usage is expected to change significantly between now and whenever the feature is officially released.
+Experiments generated at any time while the feature is still under development may not be compatible with future development iterations.
+
+## Configuration
+
+Experiments support is disabled by default in DVC.
+To enable the experiments feature, the `core.experiments` configuration option must be enabled.
+
+```
+$ dvc config core.experiments true
+```
+
+## Usage
+
+* `dvc repro -e/--experiment` - creates a new experiment.
+    * Experiment is derived from the current HEAD commit in the user's repo and contains any changes in the user's current workspace.
+    * Experiment will be reproduced, and the results will be checked out into the user's workspace. For `--no-exec`-like behavior, see the `--queue` option.
+* `dvc repro --experiment --queue` - creates an experiment based on the current changes in user's workspace, but does not reproduce it. Experiment will be added to the queue for future execution (via `--run-all`).
+    * Queued experiments are listed in the `dvc exp show` table and denoted with `*`
+* `dvc repro --run-all` will run all experiments currently in the queue
+* `-j/--jobs` can be used in conjunction with `--run-all` to run queued experiments in parallel, currently defaults to 1 (run sequentially).
+
+* `dvc experiments show` - show experiment table. By default, table includes the user's workspace, the current HEAD commit and any experiments derived from HEAD. `--all-commits/--all-tags/--all-branches` can be used to display more experiments.
+* `dvc experiments diff` - diff 2 experiments. Currently just concats the output from `dvc metrics diff` and `dvc plots diff`.
+* `dvc experiments checkout <experiment_rev>` - applies the changes from the specified experiment to the user's current workspace. If the specified experiment is derived from any commit other than the currently active workspace commit, `checkout` will fail.
+
+`dvc exp` is aliased to `dvc experiments`.
+
+## Known issues
+
+See https://github.com/iterative/dvc/labels/experiments
