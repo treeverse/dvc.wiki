@@ -21,7 +21,16 @@ $ dvc config core.experiments true
 
 * `dvc repro -e/--experiment` - creates a new experiment.
     * Experiment is derived from the current HEAD commit in the user's repo and contains any changes in the user's current workspace.
-    * Experiment will be reproduced, and the results will be checked out into the user's workspace. For `--no-exec`-like behavior, see the `--queue` option.
+    * Experiment will be reproduced, and the results will be checked out into the user's workspace.
+    * For `--no-exec`-like behavior, see the `--queue` option.
+* `dvc repro -e --params` can be used to specify experiment parameters via the command line. `--params` option expects a comma-separated `key=value` list:
+
+    ```dvc repro -e --params [params.yaml:]foo=1,stage.bar=2,stage.baz=1.234,...```
+
+    * Filename is optional, if omitted the default params file will be used.
+    * Specified params are used in addition to any changes made in the user's current workspace, but command line values take priority over workspace changes.
+    * `-p` cannot be used to specify params in this way since it collides with `dvc repro --pipeline`.
+    * Currently only accepts single values per parameter (so you cannot specify multiple values to test at once for hyper parameter search yet).
 * `dvc repro --experiment --queue` - creates an experiment based on the current changes in user's workspace, but does not reproduce it. Experiment will be added to the queue for future execution (via `--run-all`).
     * Queued experiments are listed in the `dvc exp show` table and denoted with `*`
 * `dvc repro --run-all` will run all experiments currently in the queue
@@ -50,3 +59,6 @@ See also: https://github.com/iterative/dvc/labels/experiments
 
 ### Parallel repro execution
 [![asciicast](https://asciinema.org/a/aLTmgl4nL34MQ4NbeV8o2cU9c.svg)](https://asciinema.org/a/aLTmgl4nL34MQ4NbeV8o2cU9c)
+
+### repro with command-line params
+[![asciicast](https://asciinema.org/a/o8QginKcrSIolaSDiXmY3h6ST.svg)](https://asciinema.org/a/o8QginKcrSIolaSDiXmY3h6ST)
