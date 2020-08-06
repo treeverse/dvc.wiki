@@ -38,8 +38,6 @@ $ dvc config core.experiments true
 
 ## Known issues
 
-* [#4289](https://github.com/iterative/dvc/issues/4289) - uncommitted workspace changes may be lost during experiment checkout. This may result in experiments feature related changes to `.gitignore` or `.dvc/config` being lost.
-    * Suggested workaround: When testing experiments feature use `dvc config --local core.experiments true`
 * `dvc exp show` table formatting may be broken in some terminals.
     * Table styling has currently been disabled as a result.
 
