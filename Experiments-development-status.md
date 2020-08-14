@@ -40,6 +40,10 @@ $ dvc config core.experiments true
 
 * `dvc experiments show` - show experiment table. By default, table includes the user's workspace, the current HEAD commit and any experiments derived from HEAD. `--all-commits/--all-tags/--all-branches` can be used to display more experiments.
     * `--no-pager` can be used to output table directly to console instead of through the pager (similarly to `git --no-pager`)
+    * `--include-metrics/--exclude-metrics` and `--include-params/--exclude-params` can be used to explicitly show or hide columns in the table
+        * If `--include...` is used, only columns specified in the list will be displayed. If `--exclude...` is used, all columns except those specified in the list will be displayed.
+        * Matches nested metrics/params, so `--include-params featurize` will match `featurize.max_features`, `featurize.ngrams`, etc
+        * Params and metrics columns lists are handled separately, so `dvc exp show --include-params=foo` will display all metrics columns plus the single param column `foo`.
 * `dvc experiments diff` - diff 2 experiments. Currently just concats the output from `dvc metrics diff` and `dvc plots diff`.
 * `dvc experiments checkout <experiment_rev>` - applies the changes from the specified experiment to the user's current workspace. If the specified experiment is derived from any commit other than the currently active workspace commit, `checkout` will fail.
 
