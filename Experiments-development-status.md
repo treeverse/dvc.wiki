@@ -49,6 +49,18 @@ $ dvc config core.experiments true
 
 `dvc exp` is aliased to `dvc experiments`.
 
+### plots
+
+`dvc plots show` can be used like normal, after checking out an experiment into your workspace.
+
+```
+$ dvc exp checkout <experiment_rev>
+$ dvc plots show ...
+```
+
+`dvc plots diff` will accept experiment revisions when the `-e/--experiment` option is provided. By default, if only a single experiment revision is provided, the diff will be against the experiment baseline.
+
+
 ## Known issues
 
 * `dvc exp show` table formatting may be broken in some terminals.
