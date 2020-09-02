@@ -73,7 +73,7 @@ $ dvc plots show ...
 
 See also: https://github.com/iterative/dvc/labels/experiments
 
-## Example recordings
+## Examples
 
 ### Initial POC
 [![asciicast](https://asciinema.org/a/ikIHTJZPgpOfMR6uGM9UXblyX.svg)](https://asciinema.org/a/ikIHTJZPgpOfMR6uGM9UXblyX)
@@ -83,3 +83,26 @@ See also: https://github.com/iterative/dvc/labels/experiments
 
 ### repro with command-line params
 [![asciicast](https://asciinema.org/a/o8QginKcrSIolaSDiXmY3h6ST.svg)](https://asciinema.org/a/o8QginKcrSIolaSDiXmY3h6ST)
+
+### Column ordering & sorting
+
+```
+❯ dvc exp show --include-params=train.seed,featurize --sort-by=featurize.max_features --sort-order desc --all-commits --no-pager
+┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┓
+┃ Experiment            ┃ Created      ┃     auc ┃ train.seed ┃ featurize.max_features ┃ featurize.ngrams ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━┩
+│ workspace             │ -            │ 0.58164 │ 20170428   │ 1500                   │ 3                │
+│ executor-tree         │ Aug 28, 2020 │ 0.50822 │ 20170428   │ 1500                   │ 4                │
+│ └── *41a9f4b          │ Aug 28, 2020 │       - │ 20170428   │ 456                    │ 5                │
+│ 6d18fc1               │ Aug 24, 2020 │ 0.58164 │ 20170428   │ 1500                   │ 3                │
+│ ├── 5840202           │ Aug 24, 2020 │ 0.50822 │ 20170428   │ 1500                   │ 4                │
+│ ├── 3c8db11           │ Aug 24, 2020 │ 0.50298 │ 20170428   │ 500                    │ 4                │
+│ └── *3b6e442          │ Aug 25, 2020 │       - │ 20170428   │ 123                    │ 5                │
+│ 0562956               │ Aug 24, 2020 │ 0.61314 │ 20170428   │ 1500                   │ 2                │
+│ ├── e6d1716           │ Aug 24, 2020 │ 0.58164 │ 20170428   │ 1500                   │ 3                │
+│ └── *c34fd7e          │ Aug 25, 2020 │       - │ 20170428   │ 456                    │ 5                │
+│ acd59eb               │ Jul 22, 2020 │ 0.61314 │ 20170428   │ 1500                   │ 2                │
+...
+│ 0-git-init            │ Jun 20, 2020 │       - │ 20170428   │ 1500                   │ 3                │
+└───────────────────────┴──────────────┴─────────┴────────────┴────────────────────────┴──────────────────┘
+```
