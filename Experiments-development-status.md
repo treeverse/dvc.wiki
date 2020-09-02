@@ -44,6 +44,11 @@ $ dvc config core.experiments true
         * If `--include...` is used, only columns specified in the list will be displayed. If `--exclude...` is used, all columns except those specified in the list will be displayed.
         * Matches nested metrics/params, so `--include-params featurize` will match `featurize.max_features`, `featurize.ngrams`, etc
         * Params and metrics columns lists are handled separately, so `dvc exp show --include-params=foo` will display all metrics columns plus the single param column `foo`.
+        * Columns will be displayed left-to-right in the order specified by the --include option.
+    * `--sort-by <column_name>` and `--sort-order asc|desc` can be used to sort related experiments on the specified metric or param column.
+        * Only nested experiments will be sorted, baseline (formal) commits will still be displayed in the git history order.
+        * `--sort-order` defaults to ascending
+        * Only sorting by a single column is supported
 * `dvc experiments diff` - diff 2 experiments. Currently just concats the output from `dvc metrics diff` and `dvc plots diff`.
 * `dvc experiments checkout <experiment_rev>` - applies the changes from the specified experiment to the user's current workspace. If the specified experiment is derived from any commit other than the currently active workspace commit, `checkout` will fail.
 
