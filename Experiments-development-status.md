@@ -65,6 +65,78 @@ $ dvc plots show ...
 
 `dvc plots diff` will accept experiment revisions when the `-e/--experiment` option is provided. By default, if only a single experiment revision is provided, the diff will be against the experiment baseline.
 
+###  Checkpoint experiments
+
+* `dvc exp run --checkpoint` can be used to reproduce a checkpoint experiment
+    * Checkpoint stages should be generated using `--always-changed` and with `--outs-persist` for the intermediate checkpoint outputs
+    * When running a checkpoint experiment, a new commit in the experiment branch will be generated each time the running stage calls `dvc.api.make_checkpoint()` (or generates the appropriate `.dvc/tmp/DVC_CHECKPOINT`) signal file
+    * Reproduction and checkpoint generation will run forever until the user code exits or is killed via Ctrl+C
+* `dvc exp run --continue <checkpoint_exp_rev>` can be used to resume a prior checkpoint experiment. Execution will be resumed from the tip of the checkpoint branch.
+* Checkpoint experiments can be viewed as normal in `dvc exp show
+
+Example `dvc.yaml`:
+```yaml
+stages:
+  foo:
+    cmd: python checkpoint.py
+    params:
+    - start
+    outs:
+    - foo:
+        persist: true
+    metrics:
+    - scores.yaml:
+        cache: false
+    always_changed: true
+```
+In this example, `foo` is an intermediate "checkpoint" output
+
+Example stage code:
+```py
+#!/usr/bin/env python
+"""
+Continuously increment an integer value in "foo". Initial value will be read
+from "start" parameter. After each iteration, a DVC checkpoint will be created.
+"""
+
+import os
+
+from ruamel.yaml import YAML
+
+from dvc.api import make_checkpoint
+
+
+def main():
+    output_file = "foo"
+    yaml = YAML()
+
+    with open("params.yaml") as fobj:
+        params = yaml.load(fobj)
+    start = params.get("start", 0)
+
+    while True:
+        try:
+            if os.path.exists(output_file):
+                with open(output_file, "r") as fobj:
+                    try:
+                        data = fobj.read()
+                        iter_ = int(data) + 1
+                    except ValueError:
+                        iter_ = start
+            else:
+                iter_ = start
+
+            with open(output_file, "w") as fobj:
+                fobj.write(f"{iter_}")
+
+            make_checkpoint()
+        except KeyboardInterrupt:
+            return
+
+
+if __name__ == "__main__":
+    main()
+```
 
 ## Known issues
 
