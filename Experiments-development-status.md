@@ -140,8 +140,10 @@ if __name__ == "__main__":
 
 ## Known issues
 
-* `dvc exp show` table formatting may be broken in some terminals.
-    * Table styling has currently been disabled as a result.
+* Table sorting for checkpoint experiments does not work (checkpoint run commits will not be grouped together after sorting)
+* Git-python sometimes throws broken pipe errors when checkpoint runs are killed via Ctrl-C.
+  Workaround is to manually run `dvc exp checkout ...` after Ctrl-C'ing a checkpoint run if the error occurs.
+* Reproducing a baseline commit as a checkpoint experiment does not work properly. For a checkpoint experiment to be generated properly, there needs to be some change versus the baseline/parent commit (either in the workspace or via the `--params` option)
 
 See also: https://github.com/iterative/dvc/labels/experiments
 
@@ -178,3 +180,6 @@ See also: https://github.com/iterative/dvc/labels/experiments
 │ 0-git-init            │ Jun 20, 2020 │       - │ 20170428   │ 1500                   │ 3                │
 └───────────────────────┴──────────────┴─────────┴────────────┴────────────────────────┴──────────────────┘
 ```
+
+### Checkpoints POC
+[![asciicast](https://asciinema.org/a/OglsZBFwoIALfwsd98DdoipTn.svg)](https://asciinema.org/a/OglsZBFwoIALfwsd98DdoipTn)
