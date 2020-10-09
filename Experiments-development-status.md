@@ -17,7 +17,7 @@ $ dvc config core.experiments true
 
 ## Usage
 
-### repro
+### run
 
 * `dvc exp run` - creates a new experiment.
     * Experiment is derived from the current HEAD commit in the user's repo and contains any changes in the user's current workspace.
@@ -37,7 +37,7 @@ $ dvc config core.experiments true
 * `dvc exp run --run-all` will run all experiments currently in the queue
 * `-j/--jobs` can be used in conjunction with `--run-all` to run queued experiments in parallel (on the user's local machine), currently defaults to 1 (run sequentially).
 
-### experiments
+### show
 
 * `dvc exp show` - show experiment table. By default, table includes the user's workspace, the current HEAD commit and any experiments derived from HEAD. `--all-commits/--all-tags/--all-branches` can be used to display more experiments.
     * `--no-pager` can be used to output table directly to console instead of through the pager (similarly to `git --no-pager`)
