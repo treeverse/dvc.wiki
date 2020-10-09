@@ -19,26 +19,27 @@ $ dvc config core.experiments true
 
 ### repro
 
-* `dvc repro -e/--experiment` - creates a new experiment.
+* `dvc exp run` - creates a new experiment.
     * Experiment is derived from the current HEAD commit in the user's repo and contains any changes in the user's current workspace.
     * Experiment will be reproduced, and the results will be checked out into the user's workspace.
     * For `--no-exec`-like behavior, see the `--queue` option.
-* `dvc repro -e --params` can be used to specify experiment parameters via the command line. `--params` option expects a comma-separated `key=value` list:
+    * Accepts the same arguments as `dvc repro` with some additional experiments specific options
+* `dvc exp run --params` can be used to specify experiment parameters via the command line. `--params` option expects a comma-separated `key=value` list:
 
-    ```dvc repro -e --params [params.yaml:]foo=1,stage.bar=2,stage.baz=1.234,...```
+    ```dvc exp run --params [params.yaml:]foo=1,stage.bar=2,stage.baz=1.234,...```
 
     * Filename is optional, if omitted the default params file will be used.
     * Specified params are used in addition to any changes made in the user's current workspace, but command line values take priority over workspace changes.
     * `-p` cannot be used to specify params in this way since it collides with `dvc repro --pipeline`.
     * Currently only accepts single values per parameter (so you cannot specify multiple values to test at once for hyper parameter search yet).
-* `dvc repro --experiment --queue` - creates an experiment based on the current changes in user's workspace, but does not reproduce it. Experiment will be added to the queue for future execution (via `--run-all`).
+* `dvc exp run --queue` - creates an experiment based on the current changes in user's workspace, but does not reproduce it. Experiment will be added to the queue for future execution (via `--run-all`).
     * Queued experiments are listed in the `dvc exp show` table and denoted with `*`
-* `dvc repro --run-all` will run all experiments currently in the queue
+* `dvc exp run --run-all` will run all experiments currently in the queue
 * `-j/--jobs` can be used in conjunction with `--run-all` to run queued experiments in parallel (on the user's local machine), currently defaults to 1 (run sequentially).
 
 ### experiments
 
-* `dvc experiments show` - show experiment table. By default, table includes the user's workspace, the current HEAD commit and any experiments derived from HEAD. `--all-commits/--all-tags/--all-branches` can be used to display more experiments.
+* `dvc exp show` - show experiment table. By default, table includes the user's workspace, the current HEAD commit and any experiments derived from HEAD. `--all-commits/--all-tags/--all-branches` can be used to display more experiments.
     * `--no-pager` can be used to output table directly to console instead of through the pager (similarly to `git --no-pager`)
     * `--include-metrics/--exclude-metrics` and `--include-params/--exclude-params` can be used to explicitly show or hide columns in the table
         * If `--include...` is used, only columns specified in the list will be displayed. If `--exclude...` is used, all columns except those specified in the list will be displayed.
@@ -49,8 +50,8 @@ $ dvc config core.experiments true
         * Only nested experiments will be sorted, baseline (formal) commits will still be displayed in the git history order.
         * `--sort-order` defaults to ascending
         * Only sorting by a single column is supported
-* `dvc experiments diff` - diff 2 experiments. Currently just concats the output from `dvc metrics diff` and `dvc plots diff`.
-* `dvc experiments checkout <experiment_rev>` - applies the changes from the specified experiment to the user's current workspace. If the specified experiment is derived from any commit other than the currently active workspace commit, `checkout` will fail.
+* `dvc exp diff` - diff 2 experiments. Currently just concats the output from `dvc metrics diff` and `dvc plots diff`.
+* `dvc exp checkout <experiment_rev>` - applies the changes from the specified experiment to the user's current workspace. If the specified experiment is derived from any commit other than the currently active workspace commit, `checkout` will fail.
 
 `dvc exp` is aliased to `dvc experiments`.
 
