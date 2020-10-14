@@ -6,7 +6,7 @@ The interpolated variables are automatically considered as a params dependency, 
 
 It's hidden behind a flag. Do following to enable it:
 ```console
-dvc config feature.parametrization true
+$ dvc config feature.parametrization true
 ```
 
 #### Expression Syntax
