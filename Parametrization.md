@@ -1,17 +1,251 @@
-Parametrization is an experimental feature, which uses `${var}` syntax, and is interpolated from `params.yaml` where the `dvc.yaml` file is located, or through the files specified in "params" section of the stages.
-
-The interpolated variables are automatically considered as a params dependency, in that it will be rerun when any of the values change.
-
-#### Configuration
-
-It's hidden behind a flag. Do following to enable it:
+Parametrization is an experimental feature. Please enable with the following if you want to try:
 ```console
 $ dvc config feature.parametrization true
 ```
+> Warning: The feature is going through rapid development, so the feature might not be very stable or might change in the future.
+
+The interpolation can be done using `vars` section inside the `dvc.yaml` file, or from `params.yaml` file by default.
 
 #### Expression Syntax
+ ```bash
+ ${var}
+ # nested values can be accessed through `. (period)
+ ${var.name}
+ # list uses similar syntax
+ ${var.list.0}
+ # escape parametrization
+ \${HOME}
+ ```
+Note that `${var.list[0]}` (brackets for list) is planned, but will come at a very late stage.
 
-eg: `${var}`
 
-Nested values can be accessed through `.`(period). eg: `${var.name}`.
-List uses similar syntax, eg: `${var.list.0}` (`${var.list[0]}` is planned, but will come at a very late stage).
+#### Parametrization
+Let's say we have a `params.yaml` with following contents:
+```yaml
+models:
+  us:
+    thresh: 10
+	filename: "model-us.hdf5"
+```
+
+So, if you want to use those values in `dvc.yaml`, you can just do:
+```yaml
+stages:
+  build-us:
+    cmd: >- 
+	  python script.py
+      --out ${models.us.filename}
+	  --thresh ${models.us.thresh}
+	outs:
+	  - ${models.us.filename}
+```
+
+This above stage will be interpolated by default from the contents of the `params.yaml` if it exists, and will be able to track those values over time from this `${}` expression.
+
+#### `use` section
+If you want to use file other than `params.yaml`, you have to explicitly specify it in the `dvc.yaml` file, using top-level `use` section.
+
+```yaml
+use: params.json
+# ... (follows as-is from the above)
+```
+
+#### `vars` section
+You can also specify the values in `vars` section. They are recursively merged with `params.yaml` (or, from `use` section if it exists). Though the usage of this value won't be automatically tracked, i.e. won't show up on `params diff` for example.
+
+```yaml
+use: params.yaml
+vars:
+  build:
+    gb:
+      thresh: 15
+	  filename: "model-gb.hdf5"
+
+stages:
+  # ... (assume `build-us` stage exists already)
+  build-gb:
+    cmd: >- 
+	  python script.py
+      --out ${models.gb.filename}
+	  --thresh ${models.gb.thresh}
+	outs:
+	  - ${models.gb.filename}
+```
+
+#### foreach `...` in
+Syntax is `foreach` and `in` (they come in pairs). Foreach takes an iterable value (list or dictionary) and iterates through it.
+
+```yaml
+stages:
+  echo:
+    foreach:
+	  - foo
+	  - bar
+	  - baz
+	in:
+	  cmd: echo ${item}
+```
+
+While iterating through a loop with a list, it makes the value available through `${item}` and can be passed through `${item}` interpolation. The name of the generated stages will have `-${item}` suffix (in above example: `echo-foo`, `echo-bar`, `eco-baz`, etc).
+
+While iterating a dictionary, an additional parameter `${key}` is made available too.
+The name of the generated stages will have `-${key}` suffix.
+
+```yaml
+stages:
+  build:
+    foreach:
+	  gb:
+	    thresh: 15
+	    filename: "model-gb.hdf5"
+	  us:
+	    thresh: 10
+	    filename: "model-us.hdf5"
+	in:
+	  cmd: >- 
+	  	python script.py
+      	--out ${item.filename}
+	  	--thresh ${item.thresh}
+	  outs:
+	  	- ${item.filename}
+```
+
+Here, the `item` variable has whole of the content of the `gb` on one iteration whereas content of the `us` on another iteration. The stage names will be generated as `build-gb` and `build-us` successively. 
+
+Since these values are coming from within the dvc.yaml, these do not need to be autotracked, and thus `params diff/show` won't display these.
+
+#### foreach iteration from values in params.yaml
+You can also directly access the values from params.yaml in `foreach`, iterate through it and automatically track them too.
+```yaml
+stages:
+  build:
+    foreach: ${models}
+	in:
+	  cmd: >- 
+	  	python script.py
+      	--out ${item.filename}
+	  	--thresh ${item.thresh}
+	  outs:
+	  	- ${item.filename}
+```
+
+DVC will automatically figure out what item.filename means, and will track `models.{gb, us}.{filename,thresh}` and will show on `params diff`.
+
+#### set and set-ladder
+DVC currently does not allow nested interpolation. So, to workaround this, DVC provides a `set` keyword, that allows you to add values or make an alias to different values coming from `params.yaml`/`vars`, etc.
+
+The `set` keyword is only supported inside stage definition or inside `in` keyword.
+
+1. Passing values to a stage
+```yaml
+stages:
+  build-us:
+    set:  # optional
+      base_url: http://yann.lecun.com/exdb/mnist
+      download_loc: data/downloads
+	cmd: wget ${base_url} -O ${download_loc}/us
+```
+
+```yaml
+stages:
+  build:
+    set: # optional
+	  # here, it might affect all of the stages generated by the foreach
+	  base_url: http://yann.lecun.com/exdb/mnist
+    foreach: ${models}
+	in:
+	  set:  # optional
+	    # this will only affect one instance/iteration of a stage
+	    download_loc: data/downloads
+	  cmd: >- 
+	  	python script.py
+      	--out ${item.filename}
+	  	--thresh ${item.thresh}
+		--url ${base_url}
+	  outs:
+	  	- ${item.filename}
+```
+
+
+2. Making an alias to already existing values
+```yaml
+stages:
+  build-us:
+    set:
+	  # now, `us` will be available to the stage definition
+	  us: ${models.us}
+	cmd: >- 
+	  python script.py
+      --out ${us.filename}
+	  --thresh ${us.thresh}
+	outs:
+	  - ${us.filename}
+```
+
+  You can have multiple aliases too.
+```yaml
+stages:
+  build-us:
+    set:
+	  # now, `us` and `filename` are both available
+	  us: ${models.us}
+	  gb: ${models.gb}
+	  filename: ${us.filename}
+```
+
+Remember that the order of alias matters, you have to first create an alias to create further aliases from it:
+```
+set:
+  # This is illegal, order matters
+  filename: ${us.filename}
+  us: ${models.us}
+```
+
+
+####  `params` section  and parametrization
+The values from `params` section are made available to the stages, though they are merged together recursively. DVC is able to keep track of the parameters that were used in the expansion.
+
+```yaml
+stages:
+  build-us:
+    set:
+	  # now, `us` will be available to the stage definition
+	  us: ${models.us}
+	cmd: >- 
+	  python script.py
+      --out ${us.filename}
+	  --thresh ${us.thresh}
+	outs:
+	  - ${us.filename}
+	params:
+	  - params.json:
+	    - value1
+```
+
+Here, `params.json` is also merged together with `params.yaml` and `vars`/`set` (if they exist).
+
+#####  `wdir` and caveats
+
+There's an interesting/confusing thing if  `wdir` is templatized. The `params` section depends on `wdir`. So, if `wdir` is itself templatized, the `wdir` can only be interpolated using `params.yaml`/`vars` section, as the values from `params` has not been loaded yet.
+
+Also, `foreach` can only interpolate the values from the global context (`params.yaml` or from `use` or `vars` or from `foreach` itself). The `params` section is not loaded when `foreach` is evaluated.
+
+#### Limitations on auto-tracking right now
+
+- Autotracking is limited to primitive values from a dictionary (i.e. set/list/number/strings/bool, etc.)
+- `key` of the dictionary cannot be tracked.
+- Individual element of a list cannot be tracked.
+- A dictionary on itself cannot be tracked.
+
+
+#### Order of the Evaluation
+1. From `use` if it exists, or `params.yaml` if it exists  are loaded.
+2. The `vars` section is merged recursively with existing values.
+3. DVC proceeds to evaluate stage.
+4. If `set` keyword exists, it is evaluated first.
+5. If `foreach` exists, the value in it is evaluated. Then `item` and `key` is made available to the stages.
+6. Then, in case of `foreach`, `set` is evaluated if it exists inside the `in`.
+7. `wdir` is evaluated.
+8. The params section is evaluated. If `wdir` is not the same as the directory containing `dvc.yaml`, the `params.yaml` is loaded from that `wdir` and merged together.
+     Then, the files specified in that `params` section are loaded and then merged together.
+9. The stage is then evaluated.
