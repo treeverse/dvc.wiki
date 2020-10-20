@@ -2,7 +2,7 @@ Parametrization is an experimental feature. Please enable with the following if 
 ```console
 $ dvc config feature.parametrization true
 ```
-> Warning: The feature is going through rapid development, so the feature might not be very stable or might change in the future.
+> Warning: The feature is going through rapid development, so the feature might not be very stable or might change in the future. Also note that this feature is not 100% compatible with all of the DVC commands.
 
 The interpolation can be done using `vars` section inside the `dvc.yaml` file, or from `params.yaml` file by default.
 
