@@ -73,6 +73,7 @@ $ dvc plots show ...
     * When running a checkpoint experiment, a new commit in the experiment branch will be generated each time the running stage calls `dvc.api.make_checkpoint()` (or generates the appropriate `.dvc/tmp/DVC_CHECKPOINT`) signal file
     * Reproduction and checkpoint generation will run forever until the user code exits or is killed via Ctrl+C
 * `dvc exp run --continue <checkpoint_exp_rev>` can be used to resume a prior checkpoint experiment. Execution will be resumed from the tip of the checkpoint branch.
+* `dvc exp run --reset` can be used to restart an existing checkpoint experiment.
 * Checkpoint experiments can be viewed as normal in `dvc exp show
 
 Example `dvc.yaml`:
@@ -140,11 +141,6 @@ if __name__ == "__main__":
 ```
 
 ## Known issues
-
-* Table sorting for checkpoint experiments does not work (checkpoint run commits will not be grouped together after sorting)
-* Git-python sometimes throws broken pipe errors when checkpoint runs are killed via Ctrl-C.
-  Workaround is to manually run `dvc exp checkout ...` after Ctrl-C'ing a checkpoint run if the error occurs.
-* Reproducing a baseline commit as a checkpoint experiment does not work properly. For a checkpoint experiment to be generated properly, there needs to be some change versus the baseline/parent commit (either in the workspace or via the `--params` option)
 
 See also: https://github.com/iterative/dvc/labels/experiments
 
