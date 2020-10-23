@@ -1,18 +1,12 @@
 * Make sure tests on travis pass.
 * Bump version at https://github.com/iterative/dvc/blob/master/dvc/__init__.py. Name your commit as `dvc: bump to 0.54.3`, so it is easier to look for old releases in `git log` by searching for the keyword `bump`.
-* Go to https://github.com/iterative/dvc/releases.
-    1. click “Draft a new release”.
-    2. name tag and version the same as in 1), e.g. `0.17.1`.
-    3. add a changelog to the comments to the release. See https://github.com/iterative/dvc/releases/tag/0.53.2 for an example. Be sure to insert links to the issues closed and be sure to give kudos to outside contributors.
-    4. click “Publish release”.
-* Wait until build on travis is passing successfully.
-* Travis will deploy packages to pypi and binary packages to the corresponding github release page automatically if all tests and pkg builds pass.
+* Go to https://github.com/iterative/dvc/releases and edit an existing release draft, name tag and version the same as in 1), e.g. `0.17.1`.
+* GHA will deploy packages to pypi and binary packages to the corresponding github release page automatically.
 * Go to https://github.com/iterative/dvc.org/blob/master/src/components/DownloadButton/index.tsx and update `downloadlinks`. Name your commit as `download: update to 0.54.3`.
-* Go to https://github.com/iterative/lambda-latest-version/blob/master/lambda_function.py, update dvc version and name your commit as `lambda: update to 0.54.3`. Travis will deploy to aws automatically.
 * Brew guys seem to now update our package automatically, but please keep an eye on it https://github.com/Homebrew/homebrew-core/blob/master/Formula/dvc.rb
 * Update https://github.com/iterative/chocolatey-dvc/blob/master/tools/chocolateyinstall.ps1 and https://github.com/iterative/chocolatey-dvc/blob/master/dvc.nuspec . Choco moderation process takes a while, so don't wait for it, but do babysit https://chocolatey.org/packages/dvc , since their test suit is flaky.
-* Our deb and rpm repos will be updated automatically by travis once a day based on dvc.org/latest.
 * Conda bots will automatically create a PR in [dvc-feedstock](https://github.com/conda-forge/dvc-feedstock) when dvc is updated on pypi. Be sure to follow the instructions in the PR before merging it. For additional info see https://github.com/iterative/dvc/wiki/Maintenance-of-Anaconda-package-in-conda-forge-channel
+* Go to https://github.com/iterative/lambda-latest-version/blob/master/lambda_function.py, update dvc version and name your commit as `lambda: update to 0.54.3`. Travis will deploy deb/rpm to aws automatically.
 
 ## Major version transitions
 
