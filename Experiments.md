@@ -12,8 +12,10 @@ Experiments support is disabled by default in DVC.
 To enable the experiments feature, the `core.experiments` configuration option must be enabled.
 
 ```
-$ dvc config core.experiments true
+$ dvc config --global core.experiments true
 ```
+
+Note that the use of `--global` is optional but is recommended for anyone that may be testing this feature to avoid needing to `git commit` DVC configuration changes.
 
 ## Usage
 
