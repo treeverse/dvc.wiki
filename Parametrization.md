@@ -72,6 +72,13 @@ stages:
       - ${models.gb.filename}
 ```
 
+The params can also be loaded partially with the expressions shown as in the following examples:
+```yaml
+vars:
+  - test_params.yaml:Train  # available as `Train` for interpolation
+  - test_params.yaml:models,datasets  # makes `models` and `datasets` available
+```
+
 #### foreach `...` do
 The syntax is `foreach` and `do` (they come in pairs). Foreach takes an iterable value (list or dictionary) and iterates through it.
 
