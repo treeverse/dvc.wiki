@@ -38,17 +38,17 @@ stages:
       - ${models.us.filename}
 ```
 
-This above stage will be interpolated by default from the contents of the `params.yaml` if it exists, and will be able to track those values over time from this `${}` expression.
+This above stage will be interpolated by default from the contents of the `params.yaml` if it exists and will be able to track those values over time from this `${}` expression.
 
 #### Global `vars` section
 `vars` section allows you to specify parameters to use for interpolation. `vars` section allows you to have a list of either a path to a params file or a dictionary. If it's a file,
-it'll be imported for interpolation and are kept in a global object which are then merged
+it'll be imported for interpolation and are kept in a global object which is then merged
 recursively. If it's a dictionary, it is similarly merged recursively. 
 
 Note that even though it merges them recursively, it does not allow redefining variables
 and might throw `OverwriteError`.
 
-Also note that, `params.yaml` file is always loaded at first by default, if it exists.
+Also note that `params.yaml` file is always loaded at first by default, if it exists.
 This *global object* will be made available to all the stages later when they are evaluated.
 
 The usage of the values specified locally as dictionary won't be automatically tracked, i.e. won't show up on `params diff` for example.
@@ -73,7 +73,7 @@ stages:
 ```
 
 #### foreach `...` do
-Syntax is `foreach` and `do` (they come in pairs). Foreach takes an iterable value (list or dictionary) and iterates through it.
+The syntax is `foreach` and `do` (they come in pairs). Foreach takes an iterable value (list or dictionary) and iterates through it.
 
 ```yaml
 stages:
@@ -132,6 +132,10 @@ stages:
 DVC will automatically figure out what `item.filename` means, and will track `models.{gb, us}.{filename,thresh}` and will show on `params diff`.
 
 #### set and set-ladder
+
+> Note that this is not expected to be in the final release, and is provided as-is without considerations.
+> If having a way to declare an interpolated variable is important for your workflow or the feature, it'd be great to open a new feature request.
+
 DVC currently does not allow nested interpolation. So, to workaround this, DVC provides a `set` keyword, that allows you to add values or make an alias to different values coming from `params.yaml`/`vars`, etc.
 
 The `set` keyword is only supported inside stage definition or inside `do` keyword.
@@ -220,7 +224,7 @@ stages:
       - ${us.filename}
     vars:
       - params.json
-	  - out: "output.txt"
+      - out: "output.txt"
 ```
 
 Here, `params.json` is also merged together with `params.yaml` and `vars`/`set` (if they exist).
@@ -233,11 +237,35 @@ Also, `foreach` can only interpolate the values from the global context (`params
 
 #### Limitations on auto-tracking right now
 
-- Autotracking is limited to primitive values from a dictionary (i.e. set/list/number/strings/bool, etc.)
+- Autotracking is limited to primitive values from a dictionary/list (i.e. set/list/number/strings/bool, etc.)
 - `key` of the dictionary cannot be tracked.
-- Individual element of a list cannot be tracked.
-- A dictionary on itself cannot be tracked.
+- A dictionary or a list on itself cannot be tracked.
 
+
+#### Known Issues
+
+1. If the interpolated value is not a string in the params file, DVC will fail with a validation error.
+Let's say, you have params with the following values:
+```yaml
+# params.yaml
+msg: true
+
+# dvc.yaml
+stages:
+  echo:
+    cmd: ${msg}
+```
+
+It might fail with the error similar to the following:
+
+```console
+Running stage 'echo' with command:
+        True
+ERROR: failed to reproduce 'dvc.yaml': expected str, bytes or os.PathLike object, not bool
+```
+
+The workaround for `cmd` is to add an empty space (if possible) and in `deps/outs`, add a "./" before the syntax.
+Is there any need for the value to be not a string?
 
 #### Order of the Evaluation
 1. If `params.yaml` exists next to the `dvc.yaml`, it is loaded.
