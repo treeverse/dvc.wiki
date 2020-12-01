@@ -244,7 +244,7 @@ Also, `foreach` can only interpolate the values from the global context (`params
 
 #### Known Issues
 
-1. If the interpolated value is not a string in the params file, DVC will fail with a validation error.
+1. [#5006](https://github.com/iterative/dvc/issues/5006) - If the interpolated value is not a string in the params file, DVC will fail with a validation error.
 Let's say, you have params with the following values:
 ```yaml
 # params.yaml
@@ -265,7 +265,7 @@ ERROR: failed to reproduce 'dvc.yaml': expected str, bytes or os.PathLike object
 ```
 
 The workaround for `cmd` is to add an empty space (if possible) and in `deps/outs`, add a "./" before the syntax.
-Is there any need for the value to be not a string?
+Is there any need for the value to be not a string? 
 
 #### Order of the Evaluation
 1. If `params.yaml` exists next to the `dvc.yaml`, it is loaded.
