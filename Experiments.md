@@ -6,6 +6,13 @@ Related to https://github.com/iterative/dvc/issues/2799
 Behavior and usage is expected to change significantly between now and whenever the feature is officially released.
 Experiments generated at any time while the feature is still under development may not be compatible with future development iterations.
 
+## Breaking changes
+
+**A breaking change was introduced in https://github.com/iterative/dvc/pull/4910. All experiments generated prior to that PR will no longer compatible with DVC unless they are explicitly migrated. A migration script will be provided in the near future.**
+
+* `.dvc/experiments` is no longer used by the experiments feature. Users should preserve this directory until after their existing experiments have been migrated to the latest version.
+* `dvc exp checkout` has been removed, experiments are no longer automatically checked out into the user's workspace after reproduction. See `dvc exp apply` for similar functionality.
+
 ## Configuration
 
 Experiments support is disabled by default in DVC.
@@ -19,11 +26,14 @@ Note that the use of `--global` is optional but is recommended for anyone that m
 
 ## Usage
 
+`dvc exp` is aliased to `dvc experiments`.
+
 ### run
 
 * `dvc exp run` - creates a new experiment.
     * Experiment is derived from the current HEAD commit in the user's repo and contains any changes in the user's current workspace.
     * Experiment will be reproduced, and the results will be checked out into the user's workspace.
+    * Experiment can be named using `-n/--name <name>` option. If no name is specified, a name will be auto-generated.
     * For `--no-exec`-like behavior, see the `--queue` option.
     * Accepts the same arguments as `dvc repro` with some additional experiments specific options
 * `dvc exp run --params` can be used to specify experiment parameters via the command line. `--params` option expects a comma-separated `key=value` list:
@@ -53,16 +63,21 @@ Note that the use of `--global` is optional but is recommended for anyone that m
         * `--sort-order` defaults to ascending
         * Only sorting by a single column is supported
 * `dvc exp diff` - diff 2 experiments. Currently just concats the output from `dvc metrics diff` and `dvc plots diff`.
-* `dvc exp checkout <experiment_rev>` - applies the changes from the specified experiment to the user's current workspace. If the specified experiment is derived from any commit other than the currently active workspace commit, `checkout` will fail.
 
-`dvc exp` is aliased to `dvc experiments`.
+## apply
+
+* `dvc exp apply <experiment>` - applies the changes from the specified experiment to the user's current workspace. If the specified experiment is derived from any commit other than the currently active workspace commit, `checkout` will fail.
+
+## branch
+
+* `dvc exp branch <experiment> <branch_name>` - promotes the specified experiment to a traditional Git branch.
 
 ### plots
 
-`dvc plots show` can be used like normal, after checking out an experiment into your workspace.
+`dvc plots show` can be used like normal, after applying the changes from an experiment to your workspace.
 
 ```
-$ dvc exp checkout <experiment_rev>
+$ dvc exp apply <experiment_rev>
 $ dvc plots show ...
 ```
 
