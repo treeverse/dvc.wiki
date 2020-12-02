@@ -64,11 +64,11 @@ Note that the use of `--global` is optional but is recommended for anyone that m
         * Only sorting by a single column is supported
 * `dvc exp diff` - diff 2 experiments. Currently just concats the output from `dvc metrics diff` and `dvc plots diff`.
 
-## apply
+### apply
 
 * `dvc exp apply <experiment>` - applies the changes from the specified experiment to the user's current workspace. If the specified experiment is derived from any commit other than the currently active workspace commit, `checkout` will fail.
 
-## branch
+### branch
 
 * `dvc exp branch <experiment> <branch_name>` - promotes the specified experiment to a traditional Git branch.
 
