@@ -86,7 +86,7 @@ $ dvc plots show ...
 ###  Checkpoint experiments
 
 * `dvc exp run` can be used to reproduce a checkpoint experiment
-    * Stages containing checkpoint outputs can be defined by setting `checkpoint: true` in `dvc.yaml` or via `dvc run -c/--checkpoint <checkpoint_output>`
+    * Stages containing checkpoint outputs can be defined by setting `checkpoint: true` in `dvc.yaml` or via `dvc run -c/--checkpoints <checkpoint_output>`
     * When running a checkpoint experiment, a new commit in the experiment branch will be generated each time the running stage calls `dvc.api.make_checkpoint()` (or generates the appropriate `.dvc/tmp/DVC_CHECKPOINT`) signal file
     * Reproduction and checkpoint generation will run forever until the user code exits or is killed via Ctrl+C
     * To force DVC to re-run an existing checkpoint experiment from scratch, use `dvc exp run -f/--force`
