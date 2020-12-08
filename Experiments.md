@@ -1,7 +1,7 @@
 This page reflects the current (available in master) status of the in-development experiments feature.
 Related to https://github.com/iterative/dvc/issues/2799
 
-**Note: This is an experimental feature under active development. It should not be used in production environments.**
+**Note: This is an experimental feature under active development. In DVC releases after v.11.2 experiments can be considered relatively stable.**
 
 Behavior and usage is expected to change significantly between now and whenever the feature is officially released.
 Experiments generated at any time while the feature is still under development may not be compatible with future development iterations.
@@ -15,7 +15,9 @@ Experiments generated at any time while the feature is still under development m
 
 ## Configuration
 
-Experiments support is disabled by default in DVC.
+* Experiments support is disabled by default in DVC prior to v1.11.2.
+* In v1.11.2 and later, experiments support is permanently enabled, and can be considered relatively stable.
+
 To enable the experiments feature, the `core.experiments` configuration option must be enabled.
 
 ```
@@ -156,6 +158,37 @@ if __name__ == "__main__":
     main()
 ```
 
+## Sharing
+
+Experiments can now be shared by pushing and pulling to or from a Git remote. They can be pushed to either a central Git server (i.e. Github, Gitlab, etc) or to a remote clone (over SSH).
+
+**Note: dvc push/pull for experiment cache artifacts is not implemented yet, currently only git push/pull is implemented (even though the CLI output will suggest that the user run dvc push/pull).**
+
+### list
+
+`dvc exp list [--rev <rev>] [--all] [<git_remote>]` can be used to list available local or remote experiments.
+
+* Experiments will be organized according to their parent/baseline commit (same as in `exp show`).
+* If `git_remote` is provided, command will list remote experiments, otherwise it will list local experiments. `git_remote` should be either a Git remote name (i.e. `origin`) or a full Git repo URL (i.e. `https://github.com/my/repo.git`, supports all Git URL specs, HTTP/SSH/etc)
+* If `--rev <revision>` is provided, all experiments derived from the specified revision will be listed (defaults to current HEAD).
+* If `--all` is provided, all experiments (derived from any revision) will be listed.
+
+### push
+
+`dvc exp push [-f] <git_remote> <experiment>` can be used to push a single experiment to a Git remote.
+
+* `git_remote` should be a Git remote or full Git URL.
+* `experiment` should be the name of a local experiment
+* If `-f/--force` is provided, the remote experiment will be overridden if it already exists. Otherwise, a pre-existing remote experiment will only be updated if it can be fast-forwarded. 
+    * This is essentially the same as `git push origin <branch>` vs `git push --force origin <branch>`.
+    * Fast-forwarding only applies to checkpoints in the event that I run some checkpoints, push them, then `resume` locally to generate more checkpoints, and then push again.
+
+### pull
+
+`dvc exp pull [-f] <git_remote> <experiment>` can be used to pull a single experiment from a Git remote.
+
+* Args work the same as `dvc exp push`.
+
 ## Known issues
 
 See also: https://github.com/iterative/dvc/labels/experiments
@@ -196,3 +229,6 @@ See also: https://github.com/iterative/dvc/labels/experiments
 
 ### Checkpoints POC
 [![asciicast](https://asciinema.org/a/OglsZBFwoIALfwsd98DdoipTn.svg)](https://asciinema.org/a/OglsZBFwoIALfwsd98DdoipTn)
+
+### Sharing example
+[![asciicast](https://asciinema.org/a/k3REVSPaiSiiSz5lYjTJZRpQJ.svg)](https://asciinema.org/a/k3REVSPaiSiiSz5lYjTJZRpQJ)
