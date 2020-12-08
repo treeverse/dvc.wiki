@@ -85,6 +85,14 @@ $ dvc plots show ...
 
 `dvc plots diff` will accept experiment revisions when the `-e/--experiment` option is provided. By default, if only a single experiment revision is provided, the diff will be against the experiment baseline.
 
+### gc
+
+dvc exp gc` can be used to remove experiments which are no longer needed
+
+* `--workspace`/`--all-branches`/`--all-tags`/`--all-commits` are equivalent to the regular `dvc gc` flags - experiments derived from the specified set of commits will be preserved and all other experiments will be removed
+* This command will not remove any objects from DVC cache, `dvc gc -e/--exp` option to preserve used-cache for experiments will be added in a follow up PR
+* If `--queued` is specified, experiments queue will preserved, otherwise all queued experiments (or failed runs) will be removed
+
 ###  Checkpoint experiments
 
 * `dvc exp run` can be used to reproduce a checkpoint experiment
