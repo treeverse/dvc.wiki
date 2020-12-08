@@ -189,6 +189,11 @@ Experiments can now be shared by pushing and pulling to or from a Git remote. Th
 
 * Args work the same as `dvc exp push`.
 
+
+### Notes on sharing
+ 
+* Github/Gitlab/etc do not support automatically triggering CI builds on pushed custom refs. To trigger a CI (i.e. CML) build, experiments must be converted to Git branches (via `dvc exp branch`) and then `git push`ed the usual way to trigger a build on branch push/pull request/etc.
+
 ## Known issues
 
 See also: https://github.com/iterative/dvc/labels/experiments
