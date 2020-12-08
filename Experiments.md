@@ -87,10 +87,14 @@ $ dvc plots show ...
 
 ### gc
 
-dvc exp gc` can be used to remove experiments which are no longer needed
+`dvc exp gc` can be used to remove experiments which are no longer needed
+
+**This command will not remove any objects from DVC cache**
+
+`dvc gc -e/--exp` option to preserve used-cache for experiments is not yet implemented, but will be available in the final release
 
 * `--workspace`/`--all-branches`/`--all-tags`/`--all-commits` are equivalent to the regular `dvc gc` flags - experiments derived from the specified set of commits will be preserved and all other experiments will be removed
-* This command will not remove any objects from DVC cache, `dvc gc -e/--exp` option to preserve used-cache for experiments will be added in a follow up PR
+
 * If `--queued` is specified, experiments queue will preserved, otherwise all queued experiments (or failed runs) will be removed
 
 ###  Checkpoint experiments
