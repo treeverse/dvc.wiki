@@ -87,14 +87,11 @@ $ dvc plots show ...
 
 ### gc
 
-`dvc exp gc` can be used to remove experiments which are no longer needed
+`dvc exp gc` can be used to remove experiments which are no longer needed.
 
-**This command will not remove any objects from DVC cache**
-
-`dvc gc -e/--exp` option to preserve used-cache for experiments is not yet implemented, but will be available in the final release
+**This command will not remove any objects from DVC cache. To remove unused cache objects, regular `dvc gc` should be used.**
 
 * `--workspace`/`--all-branches`/`--all-tags`/`--all-commits` are equivalent to the regular `dvc gc` flags - experiments derived from the specified set of commits will be preserved and all other experiments will be removed
-
 * If `--queued` is specified, experiments queue will preserved, otherwise all queued experiments (or failed runs) will be removed
 
 ###  Checkpoint experiments
@@ -174,7 +171,6 @@ if __name__ == "__main__":
 
 Experiments can now be shared by pushing and pulling to or from a Git remote. They can be pushed to either a central Git server (i.e. Github, Gitlab, etc) or to a remote clone (over SSH).
 
-**Note: dvc push/pull for experiment cache artifacts is not implemented yet, currently only git push/pull is implemented (even though the CLI output will suggest that the user run dvc push/pull).**
 
 ### list
 
@@ -194,12 +190,16 @@ Experiments can now be shared by pushing and pulling to or from a Git remote. Th
 * If `-f/--force` is provided, the remote experiment will be overridden if it already exists. Otherwise, a pre-existing remote experiment will only be updated if it can be fast-forwarded. 
     * This is essentially the same as `git push origin <branch>` vs `git push --force origin <branch>`.
     * Fast-forwarding only applies to checkpoints in the event that I run some checkpoints, push them, then `resume` locally to generate more checkpoints, and then push again.
+* Cached outputs and dependencies for the given experiment will be pushed to DVC remote storage by default. To skip this and only push to git, use `--no-cache`.
+    * `-r/--remote`, `-j/--jobs`, `--run-cache` behave the same as with `dvc push` and can be used to control behavior when pushing DVC cache.
 
 ### pull
 
 `dvc exp pull [-f] <git_remote> <experiment>` can be used to pull a single experiment from a Git remote.
 
 * Args work the same as `dvc exp push`.
+* Cached outputs and dependencies for the given experiment will be pulled from DVC remote storage by default. To skip this and only pull from git, use `--no-cache`.
+    * `-r/--remote`, `-j/--jobs`, `--run-cache` behave the same as with `dvc push` and can be used to control behavior when pulling from DVC cache.
 
 
 ### Notes on sharing
