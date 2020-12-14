@@ -93,7 +93,20 @@ stages:
       cmd: echo ${item}
 ```
 
-While iterating through a loop with a list, it makes the value available through `${item}` and can be passed through `${item}` interpolation. The name of the generated stages will have `-${item}` suffix (in above example: `echo-foo`, `echo-bar`, `eco-baz`, etc).
+While iterating through a loop with a list, it makes the value available through `${item}` and can be passed through `${item}` interpolation. 
+If the list is a simple, non-nested one like in the above example, then the name of the generated stages will have `-${item}` suffix
+(`echo@foo`, `echo@bar`, `eco@baz`, etc).
+
+If the list contains composite data (i.e. list or dictionary inside it), it will generate the names based on the index.
+Eg:
+```yaml
+models:
+  - epochs: 3
+    thresh: 5
+  - epochs: 10
+    thresh: 10
+```
+This will generate stages as: `echo@0`, `echo@1`, `echo@2` and so on.
 
 While iterating a dictionary, an additional parameter `${key}` is made available too.
 The name of the generated stages will have `-${key}` suffix.
