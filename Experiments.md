@@ -1,7 +1,7 @@
 This page reflects the current (available in master) status of the in-development experiments feature.
 Related to https://github.com/iterative/dvc/issues/2799
 
-**Note: This is an experimental feature under active development. In DVC releases after v.11.2 experiments can be considered relatively stable.**
+**Note: This is an experimental feature under active development. In DVC releases after v1.11.2 experiments can be considered relatively stable.**
 
 Behavior and usage is expected to change significantly between now and whenever the feature is officially released.
 Experiments generated at any time while the feature is still under development may not be compatible with future development iterations.
