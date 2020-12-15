@@ -8,10 +8,14 @@ Experiments generated at any time while the feature is still under development m
 
 ## Breaking changes
 
-**A breaking change was introduced in https://github.com/iterative/dvc/pull/4910. All experiments generated prior to that PR will no longer compatible with DVC unless they are explicitly migrated. A migration script will be provided in the near future.**
+**A breaking change was introduced in https://github.com/iterative/dvc/pull/4910. All experiments generated prior to that PR will no longer compatible with DVC unless they are explicitly migrated.**
 
 * `.dvc/experiments` is no longer used by the experiments feature. Users should preserve this directory until after their existing experiments have been migrated to the latest version.
 * `dvc exp checkout` has been removed, experiments are no longer automatically checked out into the user's workspace after reproduction. See `dvc exp apply` for similar functionality.
+
+### Migration
+
+A Python script for migrating experiments which were generated prior to v1.11.2 is available here: https://gist.github.com/pmrowla/bbaea8fd71be49d38ce1bc002c5977c4
 
 ## Configuration
 
