@@ -30,6 +30,35 @@ $ dvc config --global core.experiments true
 
 Note that the use of `--global` is optional but is recommended for anyone that may be testing this feature to avoid needing to `git commit` DVC configuration changes.
 
+## Workspace runs vs temp dir runs
+
+Single experiments are now run in the user's workspace by default instead of in a separate temp dir.
+
+* Single experiment runs (for both `dvc exp run` and `dvc exp res`) will now be run in the user's workspace by default.
+    * User's workspace will contain the changes from the experiment upon completion (reverts behavior to the pre-`checkout`/`apply` change), but workspace HEAD will not be updated
+    * This is essentially now `dvc repro` with the results (and intermediate checkpoints) saved in an experiment branch
+* Running multiple experiments via `--queue` and `--run-all` will continue using temp directories for parallel execution
+* `exp run/res --temp` will force temp dir execution for single experiments, and results for an experiment run will not be automatically applied to the user's workspace 
+* DVC will now use `.dvc/tmp/exps` as the base directory for temp directory execution (instead of system's default TMPDIR).
+    * This makes it more likely that the temp dir will be in the "correct" filesystem to get the user's desired reflink/symlink/etc behavior
+
+### Checkpoints
+
+Checkpoint resume (`dvc exp res`) workflow has been changed to require an explicit `dvc exp apply` prior to resuming from an intermediate checkpoint. (Starting checkpoints from scratch with `dvc exp run` is unchanged, other than running in the workspace by default). To resume from an intermediate checkpoint the user must run:
+
+```
+$ dvc exp apply [--force] <intermediate checkpoint rev>
+$ dvc exp res -r <intermediate checkpoint rev>
+```
+
+* Note that the same intermediate checkpoint revision must be specified for both `exp apply` and `exp res`.
+    * If the revision used for `exp res` does not match the most recently `exp apply`-ed revision, the command will error out.
+    * Any checkpoint run in the workspace (via `exp run` or `exp res`) will also count as `exp apply`-ing that run, so `exp res` with no argument can still be used immediately following a checkpoint run.
+
+The main benefit of this change is that user's can now make workspace edits (including code changes) and have those edits applied to the resumed checkpoint. Previously, the only supported way to apply changes to a resumed checkpoint was via CLI `--params`. (CLI params will also be applied to the resumed experiment).
+
+This behavior is subject to change after testing.
+
 ## Usage
 
 `dvc exp` is aliased to `dvc experiments`.
