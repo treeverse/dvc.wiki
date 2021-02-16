@@ -55,7 +55,7 @@ $ dvc exp res -r <intermediate checkpoint rev>
     * If the revision used for `exp res` does not match the most recently `exp apply`-ed revision, the command will error out.
     * Any checkpoint run in the workspace (via `exp run` or `exp res`) will also count as `exp apply`-ing that run, so `exp res` with no argument can still be used immediately following a checkpoint run.
 
-The main benefit of this change is that user's can now make workspace edits (including code changes) and have those edits applied to the resumed checkpoint. Previously, the only supported way to apply changes to a resumed checkpoint was via CLI `--params`. (CLI params will also be applied to the resumed experiment).
+The main benefit of this change is that user's can now make workspace edits (including code changes) and have those edits applied to the resumed checkpoint. Previously, the only supported way to apply changes to a resumed checkpoint was via CLI `-S/--set-param`. (CLI params will also be applied to the resumed experiment).
 
 This behavior is subject to change after testing.
 
@@ -71,9 +71,9 @@ This behavior is subject to change after testing.
     * Experiment can be named using `-n/--name <name>` option. If no name is specified, a name will be auto-generated.
     * For `--no-exec`-like behavior, see the `--queue` option.
     * Accepts the same arguments as `dvc repro` with some additional experiments specific options
-* `dvc exp run --params` can be used to specify experiment parameters via the command line. `--params` option expects a comma-separated `key=value` list:
+* `dvc exp run -S/--set-param` can be used to specify experiment parameters via the command line. `--set-param` option takes a single param in the format `[filename:]key=value`. `--set-param` can be specified more than once to set multiple parameters:
 
-    ```dvc exp run --params [params.yaml:]foo=1,stage.bar=2,stage.baz=1.234,...```
+    ```dvc exp run -S[params.yaml:]foo=1 -S stage.bar=2 -S stage.baz=1.234 ...```
 
     * Filename is optional, if omitted the default params file will be used.
     * Specified params are used in addition to any changes made in the user's current workspace, but command line values take priority over workspace changes.
