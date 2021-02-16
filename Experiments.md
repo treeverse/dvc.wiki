@@ -12,6 +12,7 @@ Experiments generated at any time while the feature is still under development m
 
 * `.dvc/experiments` is no longer used by the experiments feature. Users should preserve this directory until after their existing experiments have been migrated to the latest version.
 * `dvc exp checkout` has been removed, experiments are no longer automatically checked out into the user's workspace after reproduction. See `dvc exp apply` for similar functionality.
+* `dvc exp run --params` has been replaced with `dvc exp run -S/--set-param`
 
 ### Migration
 
