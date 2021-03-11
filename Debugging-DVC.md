@@ -119,7 +119,7 @@ $ hyperfine "dvc --help" --warmup 3
 > DVC's performance can be heavily influenced by disk caches, so it's recommended to be use warmup runs.
 
 
-#### Debugging during development
+### Debugging during development
 
 [`debug`](https://github.com/iterative/dvc/blob/cc9ded2081ddfcc0a6e05dc3386139c1fb93fa82/dvc/_debug.py#L48), [`profile`](https://github.com/iterative/dvc/blob/cc9ded2081ddfcc0a6e05dc3386139c1fb93fa82/dvc/_debug.py#L31) and [`instrument`](https://github.com/iterative/dvc/blob/cc9ded2081ddfcc0a6e05dc3386139c1fb93fa82/dvc/_debug.py#L9) can also be used as a decorator during the development (in addition to a context manager). Please don't forget to call it as a function though:
 ```python
