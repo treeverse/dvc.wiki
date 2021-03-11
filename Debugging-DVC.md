@@ -8,9 +8,7 @@ $ dvc metrics diff -vv
 ...
 ```
 
-If you are using `dvc`'s Python API or `dvc.api`, you can do following to increase verbosity. Note that you need to do this after importing
-anything from dvc, as importing certain modules might change the verbosity again.
-
+If you are using `dvc`'s Python API or `dvc.api`, you can do following to increase verbosity. Note that you need to do this after you are done with importing, as importing anything from dvc later might change the verbosity again.
 ```python
 import logging
 logger = logging.getLogger("dvc")
