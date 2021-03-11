@@ -1,0 +1,121 @@
+### Running DVC with increased verbosity
+
+You can add `-vv` flag to any commands to increase the verbosity of `dvc`'s log. Eg:
+```console
+$ dvc metrics diff -vv 
+2021-03-11 09:10:34,136 TRACE: Namespace(cprofile=False, cprofile_dump=None, pdb=False, instrument=False, instrument_open=False, quiet=0, verbose=2, version=None, cd='.', cmd='diff', a_rev=None, b_rev=None, targets=None, recursive=False, all=False, show_json=False, show_md=False, no_path=False, precision=None, func=<class 'dvc.command.metrics.CmdMetricsDiff'>)
+2021-03-11 09:10:34,503 DEBUG: Check for update is enabled.
+...
+```
+
+If you are using `dvc`'s Python API or `dvc.api`, you can do following to increase verbosity. Note that you need to do this after importing
+anything from dvc, as importing certain modules might change the verbosity again.
+
+```python
+import logging
+logger = logging.getLogger("dvc")
+logger.setLevel(5)
+```
+
+
+### Running DVC with a debugger
+
+Any `dvc` commands can be used with `--pdb` flag added to it, which will drop you to the debugger on any exceptions.
+By default, it will try to use `ipdb` as a debugger, and/or fallback to the [`pdb`](https://docs.python.org/3/library/pdb.html).
+
+```console
+$ dvc metrics diff --pdb
+dvc stage list data/dvc.yaml --pdb
+> /home/user/dvc/dvc/dvcfile.py(133)_load()
+    132             is_ignored = self.repo.fs.exists(self.path, use_dvcignore=False)
+--> 133             raise StageFileDoesNotExistError(self.path, dvc_ignored=is_ignored)
+    134 
+
+ipdb> 
+```
+
+Similarly, if you are using python API, you can do the `dvc._debug.debug` context manager to achieve this.
+```python
+from dvc._debug import debug
+
+with debug():
+    pass  # your code here
+```
+
+You could alternatively use `pdb` or `breakpoint()` in your code itself.
+
+
+### Profiling DVC
+
+If you are having some performance issues, we might ask you for profiling data. DVC supports two kinds of profiling data: deterministic (with [`cprofile`](https://docs.python.org/3/library/profile.html)) and statistical (with [`pyinstrument`](https://github.com/joerick/pyinstrument)).
+
+`cprofile` traces every Python call, which might make it a bit slower than without it. But, most of the time, it's enough to trace where performance issues are. So, we will ask for it most of the time. One disadvantage of `cprofile` data is the lack of full-stack records (why those functions are getting called). This is possible to gather with another profiler `pyinstrument`, which is a sampling profiler and has a much lower overhead.
+
+#### Generating cProfile data
+`--cprofile-dump <filename>` flag can be used to generate cprofile data for the given command, with the specified `filename`.
+You can attach it to us on email/issue/chat for tracing performance issues. Eg:
+
+```console
+$ dvc push --cprofile-dump dump.prof
+```
+
+Similarly, if you are using Python API, you can use `dvc._debug.profile` to generate the cprofile data.
+```python
+from dvc._debug import profile
+
+with profile("dump.prof"):  # dumps profiling output to the file
+    pass  # your code here
+
+with profile():  # dumps profiling output to the terminal
+    pass  # your code here
+```
+
+Alternatively, you can use [`cProfile.Profile`](https://docs.python.org/3/library/profile.html#profile.Profile) to do the same.
+
+#### Analyzing `cprofile` data
+[`snakeviz`](https://jiffyclub.github.io/snakeviz/) or [`tuna`](https://github.com/nschloe/tuna) can be used to visualize the data.
+Alternatively, [`pstats`](https://docs.python.org/3/library/profile.html#the-stats-class) can also be used to analyze the data.
+
+#### Generating `pyinstrument` data
+
+You need to install `pyinstrument` first, as DVC does not come it pre-installed.
+After it's installed, you can use `--instrument-open` flag to any `dvc`'s commands to instrument/profile them. Example:
+```console
+$ dvc status --instrument-open
+```
+
+This will open a webpage with performance results. If you want to print this into the console instead, `--instrument` flag could be used instead.
+
+Similarly, when using python API, you could use `dvc._debug.instrument` to achieve this.
+
+```python
+from dvc._debug import instrument
+
+with instrument(html_output=True): # opens a webpage
+    pass  # your code here
+
+with instrument():  # prints to the terminal
+    pass  # your code here
+```
+
+### Debugging startup performance
+
+On Python3.7 and above, there's a builtin profiler on import time: `-X importtime` option. Example:
+```
+$ python -X importtime -m dvc --help
+```
+
+You can use [`tuna`](https://github.com/nschloe/tuna) to visualize this as well. Example:
+```
+$ python -X importtime -m dvc --help 2> startup.log
+$ tuna startup.log
+```
+
+### Benchmarking `dvc` commands
+
+You can use tools like [`hyperfine`](https://github.com/sharkdp/hyperfine) to do the benchmarks, as they provide statistical analysis and perform multiple runs.
+```
+$ hyperfine "dvc --help" --warmup 3
+```
+
+> DVC's performance can be heavily influenced by disk caches, so it's recommended to be use warmup runs.
