@@ -96,7 +96,7 @@ with instrument():  # prints to the terminal
     pass  # your code here
 ```
 
-### Debugging startup performance
+### Benchmarking startup performance
 
 On Python3.7 and above, there's a builtin profiler on import time: `-X importtime` option. Example:
 ```
