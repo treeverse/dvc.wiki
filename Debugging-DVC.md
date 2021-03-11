@@ -133,4 +133,4 @@ Eg:
 def collect_repo(self, onerror: Callable[[str, Exception], None] = None):
 ```
 
-If you want to mix them all, you can also take the help of [`debugtools`](https://github.com/iterative/dvc/blob/cc9ded2081ddfcc0a6e05dc3386139c1fb93fa82/dvc/_debug.py#L62)
+If you want to mix them all, you can also take the help of [`debugtools`](https://github.com/iterative/dvc/blob/cc9ded2081ddfcc0a6e05dc3386139c1fb93fa82/dvc/_debug.py#L62).
