@@ -1,15 +1,15 @@
 While debugging DVC, being a command-line application, you may need to change the command quite often.
-This might need you to change the arguments that you pass quite often which is cumbersome.
+This might need you to change the arguments repeatedly which is cumbersome.
 The following guide walks you through how to debug it interactively in VSCode with minimal effort.
 
 ### Setting up configurations
 1. Install [Python Extension for VSCode](https://marketplace.visualstudio.com/items?itemName=ms-python.python) if you haven't already.
-2. Run `pip install debugpy`. Please understand that debugpy should installed in the same environment as DVC is installed in.
+2. Run `pip install debugpy`. Please understand that `debugpy` should be installed in the same environment as DVC is installed in.
 3. Open "Run and Debug" in the VSCode from the sidebar.
 4. Select "Python" and then "Remote Attach".
 5. Enter the hostname as it is (i.e. "localhost") and then set the port.
 
-This should create a `.vscode/launch.json` file similar to following.
+This should create a `.vscode/launch.json` file similar to the following.
 ```json
 {
     "version": "0.2.0",
