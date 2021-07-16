@@ -35,7 +35,7 @@ This should create a `.vscode/launch.json` file similar to following.
 
 ### Debugging
 1. Set the breakpoints you want. If you are unsure where to set, set it at the top-level with the [command-runner](https://github.com/iterative/dvc/blob/6c8673b1582fcf1a92264b90885e8c4f8df4f63d/dvc/main.py#L54).
-2. Run the command that you want to debug:
+2. Run the command that you want to debug in the terminal (any terminal, not just vscode :) ).
    ```console
    python -m debugpy --wait-for-client --listen {port} -m dvc {command} 
    ```
