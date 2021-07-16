@@ -9,7 +9,7 @@ The following guide walks you through how to debug it interactively in VSCode wi
 4. Select "Python" and then "Remote Attach".
 5. Enter the hostname as it is (i.e. "localhost") and then set the port.
 
-This should create a `launch.json` file similar to following.
+This should create a `.vscode/launch.json` file similar to following.
 ```json
 {
     "version": "0.2.0",
