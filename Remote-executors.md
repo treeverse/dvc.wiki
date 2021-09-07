@@ -39,4 +39,5 @@ Machines are configured similarly to DVC remotes, and configuration usage genera
 * `dvc machine create` - create and start an instance of a configured machine.
 * `dvc machine destroy` - stop and destroy a previously created machine instance.
 * `dvc machine ssh` - connect to a machine via SSH.
-    * Note that this currently returns a limited functionality client session, interactive programs (particularly line editors like `vi`) may not work as expected when run in this shell session.
+    * Your default `ssh` client will be used if available in your PATH.
+    * Otherwise a limited functionality client session will be provided via `asyncssh` - Note that interactive programs (particularly line editors like `vi`) may not work as expected when run in this shell session.
