@@ -19,7 +19,7 @@ Currently `dvc machine` implementation utilizes https://github.com/iterative/ter
 
     * This will install tpi from pypi if you did not already install it from source
 
-_Note: If you do not install a terraform client yourself, it will be downloaded and installed for you during (via tpi)_
+_Note: If you do not install a terraform client yourself, it will be downloaded and installed for you (via tpi)_
 
 * Enable the `dvc machine` feature (either per-repo or globally):
 ```
