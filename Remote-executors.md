@@ -8,11 +8,16 @@ Currently `dvc machine` implementation utilizes https://github.com/iterative/ter
 
 ## Installation/Configuration
 
-* Download & install [terraform](https://www.terraform.io/) client for your platform
-* Install DVC deps (preferably using `install -e` from `master`):
+* (Optional) Download & install [terraform](https://www.terraform.io/) client for your platform
+
+* (Optional) Install latest [tpi](https://github.com/iterative/tpi) from `master` (`pip install -e`)
+* Install DVC deps (preferably using `pip install -e` from `master`:
 ```
 pip install dvc[terraform]
 ```
+    * This will install tpi from pypi if you did not already install it from source
+
+_Note: If you do not install a terraform client yourself, it will be downloaded and installed for you during (via tpi)_
 
 * Enable the `dvc machine` feature (either per-repo or globally):
 ```
