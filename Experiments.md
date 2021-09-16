@@ -1,3 +1,8 @@
+UPDATE: This is now live and documented in:
+- https://dvc.org/doc/start/experiments
+- https://dvc.org/doc/user-guide/experiment-management
+- https://dvc.org/doc/command-reference
+
 This page reflects the current (available in master) status of the in-development experiments feature.
 Related to https://github.com/iterative/dvc/issues/2799
 
