@@ -96,6 +96,16 @@ with instrument():  # prints to the terminal
     pass  # your code here
 ```
 
+#### Generating callgrind data with `yappi`
+
+This requires `yappi` to be installed. This generates [callgrind output](https://valgrind.org/docs/manual/cl-format.html), so you may want to install `kcachegrind` (`qcachegrind` on macOS/Windows).
+
+After that, you can use `--yappi` flag on any of the DVC's commands, which will generate callgrind file in the form of `callgrind.dvc-XXX.out`, which can be viewed using `kcachegrind`/`qcachegrind` or any other compatible visualization tools.
+
+Similarly, you can use `dvc._debug.yappi_profile` as a part of an API, when profiling small APIs.
+
+Also, please check [this small guide](https://stackoverflow.com/a/41070186/5693170) if you are new to the `kcachegrind`/`qcachegrind`, to make familiar with it's user interface.
+
 ### Benchmarking startup performance
 
 On Python3.7 and above, there's a builtin profiler on import time: `-X importtime` option. Example:
