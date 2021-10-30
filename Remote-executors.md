@@ -32,11 +32,13 @@ Machines are configured similarly to DVC remotes, and configuration usage genera
 
 * `dvc machine add` - adds a machine to your repo configuration (note that no machine instance will actually be created until `dvc machine create` is run).
 * `dvc machine modify` - modify the configuration for an existing machine. For a full list of available options, refer to the documentation for https://github.com/iterative/terraform-provider-iterative#machine
+* `dvc machine list` - List the configuration of one/all machines.
 * `dvc machine remove` - removes a machine from your repo configuration (note that any running machine instances should be destroyed with `dvc machine destroy` before removing the machine from your repo configuration.
 
 ## Instance management
 
 * `dvc machine create` - create and start an instance of a configured machine.
+* `dvc machine status` - List the running status of the instances from one specified or all machines.
 * `dvc machine destroy` - stop and destroy a previously created machine instance.
 * `dvc machine ssh` - connect to a machine via SSH.
     * Your default `ssh` client will be used if available in your PATH.
