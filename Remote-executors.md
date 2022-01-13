@@ -70,7 +70,7 @@ Example `startup.sh` (run at machine boot time):
 ```bash
 #!/bin/bash
 # Install latest python3.9 + pip from deadsnakes PPA
-# NOTE: deadsnakes PPA python requires debian/ubuntu python3-pip
+# NOTE: deadsnakes PPA python requires debian/ubuntu system python3-pip (rather than separate PPA python3.x-pip)
 sudo add-apt-repository --yes ppa:deadsnakes/ppa
 sudo apt-get update
 sudo apt-get install --yes python3.9 python3.9-dev python3.9-venv python3-pip
