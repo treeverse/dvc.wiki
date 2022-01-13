@@ -45,3 +45,35 @@ Machines are configured similarly to DVC remotes, and configuration usage genera
 * `dvc machine ssh` - connect to a machine via SSH.
     * Your default `ssh` client will be used if available in your PATH.
     * Otherwise a limited functionality client session will be provided via `asyncssh` - Note that interactive programs (particularly line editors like `vi`) may not work as expected when run in this shell session.
+
+# Remote experiment execution
+
+* Very basic exp execution can be done over SSH via `dvc exp run --machine <machine_name>` (see also: https://github.com/iterative/dvc/pull/7173).
+* Runtime execution environment for the remote machine can be configured via the `setup_script` machine configuration option. `setup_script` should be a shell script, and will be sourced from the root of the user's Git repository prior to running an experiment (i.e. it is sourced before executing `dvc exp run`). Note that this is separate from the `startup_script` terraform configuration, which is executed at boot time and meant for installing system packages.
+* Detached/unattended execution is not currently supported, killing or interrupting the `dvc exp run --machine` command will also terminate the exp execution on the remote machine.
+
+Example `.dvc/config`:
+```
+['machine "aws-test"']
+    cloud = aws
+    setup_script = ../setup.sh
+```
+
+Example `setup.sh`:
+```bash
+#!/bin/bash
+python3.9 -m venv .venv
+source .venv/bin/activate
+pip install -U pip
+pip install -r src/requirements.txt
+```
+
+To run on remote machine:
+```shell
+$ dvc machine create aws-test
+$ dvc exp run --machine aws-test
+$ dvc machine destroy aws-test
+```
+
+Example:
+[![asciicast](https://asciinema.org/a/CZlzGB8deBR6c3uniRErmSSIq.svg)](https://asciinema.org/a/CZlzGB8deBR6c3uniRErmSSIq)
