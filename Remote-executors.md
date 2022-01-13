@@ -50,7 +50,7 @@ Machines are configured similarly to DVC remotes, and configuration usage genera
 
 * Very basic exp execution can be done over SSH via `dvc exp run --machine <machine_name>` (see also: https://github.com/iterative/dvc/pull/7173).
 * Runtime execution environment for the remote machine can be configured via the `setup_script` machine configuration option.
-    * `setup_script` should be a shell script, and will be sourced from the root of the user's Git repository prior to running an experiment (i.e. it is sourced before executing `dvc exp run`).
+    * `setup_script` should be a shell script, and will be **sourced** from the root of the user's Git repository prior to running an experiment (i.e. it is sourced before executing `dvc exp run`).
     * Note that this is separate from the `startup_script` terraform configuration, which is executed at boot time and meant for installing system packages.
 * Detached/unattended execution is not currently supported, killing or interrupting the `dvc exp run --machine` command will also terminate the exp execution on the remote machine.
 * Also note that the default `iterative-machine` image uses Ubuntu 18.04 and Python 3.6 as the system python, which is not supported in DVC.
