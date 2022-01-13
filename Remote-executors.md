@@ -49,17 +49,42 @@ Machines are configured similarly to DVC remotes, and configuration usage genera
 # Remote experiment execution
 
 * Very basic exp execution can be done over SSH via `dvc exp run --machine <machine_name>` (see also: https://github.com/iterative/dvc/pull/7173).
-* Runtime execution environment for the remote machine can be configured via the `setup_script` machine configuration option. `setup_script` should be a shell script, and will be sourced from the root of the user's Git repository prior to running an experiment (i.e. it is sourced before executing `dvc exp run`). Note that this is separate from the `startup_script` terraform configuration, which is executed at boot time and meant for installing system packages.
+* Runtime execution environment for the remote machine can be configured via the `setup_script` machine configuration option.
+    * `setup_script` should be a shell script, and will be sourced from the root of the user's Git repository prior to running an experiment (i.e. it is sourced before executing `dvc exp run`).
+    * Note that this is separate from the `startup_script` terraform configuration, which is executed at boot time and meant for installing system packages.
 * Detached/unattended execution is not currently supported, killing or interrupting the `dvc exp run --machine` command will also terminate the exp execution on the remote machine.
+* Also note that the default `iterative-machine` image uses Ubuntu 18.04 and Python 3.6 as the system python, which is not supported in DVC.
+  The default `startup_script` also installs DVC from the latest `.deb` package, which will not include the latest changes/fixes related to `dvc machine` and `dvc exp run --machine`.
+  It is recommended to override the default `startup_script` to install a more recent Python and to install DVC from source, rather than the `.deb` package.
+    * Overridden startup scripts should end by generating the file `/var/log/dvc-machine-init.log` (it can be an empty file). This is used by DVC as a signal that the startup script has completed execution (since `iterative-machine` does not provide a built-in way to do this).
 
 Example `.dvc/config`:
 ```
 ['machine "aws-test"']
     cloud = aws
-    setup_script = ../setup.sh
+    startup_script = ../startup.sh
+    setup_script = ../env-setup.sh
 ```
 
-Example `setup.sh`:
+Example `startup.sh` (run at machine boot time):
+```bash
+#!/bin/bash
+# Install latest python3.9 + pip from deadsnakes PPA
+# NOTE: deadsnakes PPA python requires debian/ubuntu python3-pip
+sudo add-apt-repository --yes ppa:deadsnakes/ppa
+sudo apt-get update
+sudo apt-get install --yes python3.9 python3.9-dev python3.9-venv python3-pip
+sudo -u ubuntu python3.9 -m pip install --upgrade pip --user
+sudo -u ubuntu python3.9 -m pip install --upgrade setuptools --user
+
+# Install DVC from source
+sudo -u ubuntu python3.9 -m pip install "git+https://github.com/iterative/dvc.git#egg=dvc[all]" --user
+
+# Write signal/log file
+sudo echo "OK" > /var/log/dvc-machine-init.log
+```
+
+Example `env-setup.sh` (sourced at exp runtime):
 ```bash
 #!/bin/bash
 python3.9 -m venv .venv
