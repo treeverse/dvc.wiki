@@ -1,7 +1,6 @@
 * Make sure tests pass.
 * Go to [releases](https://github.com/iterative/dvc/releases) and edit an existing release draft, name tag, and bump version if required.
 * GHA will deploy packages to PyPI and binary packages to the corresponding GitHub release page automatically.
-* Go to [iterative/dvc.org](https://github.com/iterative/dvc.org/blob/master/src/components/DownloadButton/index.tsx) and update `downloadlinks`. Name your commit as `download: update to 0.54.3`.
 * Brew guys seem to now update our package automatically, but please keep an eye on it [Homebrew/homebrew-core](https://github.com/Homebrew/homebrew-core/blob/master/Formula/dvc.rb)
 * Our bot will once a day check dvc github releases and will create a PR for [chocolatey-dvc](https://github.com/iterative/chocolatey-dvc), you will only need to merge it. Please keep an eye on the [package page](https://chocolatey.org/packages/dvc), since their test suit is flaky.
 * Conda bots will automatically create a PR in [dvc-feedstock](https://github.com/conda-forge/dvc-feedstock) when dvc is updated on pypi. Be sure to follow the instructions in the PR before merging it. For additional info see [conda maintenance](https://github.com/iterative/dvc/wiki/Maintenance-of-Anaconda-package-in-conda-forge-channel).
