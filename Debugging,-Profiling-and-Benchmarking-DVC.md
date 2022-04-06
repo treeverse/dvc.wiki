@@ -106,6 +106,37 @@ Similarly, you can use `dvc._debug.yappi_profile` as a part of an API, when prof
 
 Also, please check [this small guide](https://stackoverflow.com/a/41070186/5693170) if you are new to the `kcachegrind`/`qcachegrind`, to make familiar with it's user interface.
 
+#### Generating `viztracer` data
+
+This requires [`viztracer`](https://viztracer.readthedocs.io/en/latest/installation.html) to be installed. 
+
+After that, you can use `--viztracer` flag on any of the DVC's commands, which will generate an output file in the form of `viztracer.dvc-XXX.json`. You can use the `--viztracer-depth` flag to customize the [Max Stack Depth](https://viztracer.readthedocs.io/en/stable/filter.html#max-stack-depth):
+
+```console
+$ dvc status --viztracer --viztracer-depth 8
+```
+
+Similarly, you can use `dvc._debug.viztracer_profile` as a part of an API, when profiling small APIs.
+
+The results can be visualized with [`vizviewer`](https://viztracer.readthedocs.io/en/latest/basic_usage.html#display-report), which is installed alongside `viztracer`:
+
+```console
+vizviewer viztracer.dvc-20220406_091208.json
+```
+
+#### Memory profiler
+
+
+This requires [`filprofiler`](https://pythonspeed.com/fil/docs/installation.html) to be installed. After it's installed, you can run:
+
+```console
+$ filprofiler dvc status
+```
+
+- [How to interpret results](https://pythonspeed.com/fil/docs/interpreting-output.html)
+- [How to profile a function](https://pythonspeed.com/fil/docs/api.html)
+
+
 ### Benchmarking startup performance
 
 On Python3.7 and above, there's a builtin profiler on import time: `-X importtime` option. Example:
