@@ -130,7 +130,7 @@ vizviewer viztracer.dvc-20220406_091208.json
 This requires [`filprofiler`](https://pythonspeed.com/fil/docs/installation.html) to be installed. After it's installed, you can run:
 
 ```console
-$ filprofiler dvc status
+$ fil-profile dvc status
 ```
 
 - [How to interpret results](https://pythonspeed.com/fil/docs/interpreting-output.html)
