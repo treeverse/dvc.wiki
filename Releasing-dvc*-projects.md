@@ -1,4 +1,4 @@
-1. Check for issues and PRs with https://github.com/iterative/dvc/labels/release-blocker to see if there's anything blocking the current release.
+1. Check for issues and PRs with `release-blocker` label to see if there's anything blocking the current release.
 2. Compare the changes to the last release and determine if the next release is going to be a major, minor or patch version.
 2. Go to `Releases` tab and click on `Draft a new release` button.
 3. From `Choose a tag` dropdown, set the tag as the version number that you want to release with. 
