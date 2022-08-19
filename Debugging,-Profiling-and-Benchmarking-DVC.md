@@ -127,10 +127,19 @@ vizviewer viztracer.dvc-20220406_091208.json
 #### Memory profiler
 
 
-This requires [`filprofiler`](https://pythonspeed.com/fil/docs/installation.html) to be installed. After it's installed, you can run:
+This requires [`filprofiler`](https://pythonspeed.com/fil/docs/installation.html) to be installed. After it's installed, you can create
+an script:
+
+```python
+# status.py
+from dvc.repo import Repo
+Repo().status()
+```
+
+And run
 
 ```console
-$ fil-profile dvc status
+$ fil-profile status.py
 ```
 
 - [How to interpret results](https://pythonspeed.com/fil/docs/interpreting-output.html)
