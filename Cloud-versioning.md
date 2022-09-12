@@ -30,7 +30,7 @@ Now, if you run
 dvc push
 ```
 
-you'll see that your remote looks like
+you'll see that your remote looks like (no cryptic files, everything human-readable)
 
 ```
 data.xml
