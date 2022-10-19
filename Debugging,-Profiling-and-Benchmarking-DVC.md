@@ -43,7 +43,7 @@ with debug():
 You could alternatively use `pdb` or `breakpoint()` in your code itself.
 
 
-#### Printing stack
+### Printing stack
 With `—show-stack`/`—ss` flag, you can inspect what dvc is doing at the time, with Ctrl + T on macOS and Ctrl + \ on Linux. It will print a stack-frame of the main thread. It might be useful for debugging when dvc freezes or hangs.
 
 You can use `dvc._debug.show_stack()` context manager in Python APIs if you want the same behavior.
