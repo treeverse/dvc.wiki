@@ -107,6 +107,8 @@ This requires `yappi` to be installed. This generates [callgrind output](https:/
 
 After that, you can use `--yappi` flag on any of the DVC's commands, which will generate callgrind file in the form of `callgrind.dvc-XXX.out`, which can be viewed using `kcachegrind`/`qcachegrind` or any other compatible visualization tools.
 
+Also consider using `--yappi-separate-threads` flag that will generate one callgrind file per every thread, which makes debugging multithreaded code much easier.
+
 Similarly, you can use `dvc._debug.yappi_profile` as a part of an API, when profiling small APIs.
 
 Also, please check [this small guide](https://stackoverflow.com/a/41070186/5693170) if you are new to the `kcachegrind`/`qcachegrind`, to make familiar with it's user interface.
