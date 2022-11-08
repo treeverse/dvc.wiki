@@ -1,13 +1,13 @@
 ## Release checklist:
 
-1. Check for blockers:
+1. **Check for blockers**:
    - Make sure tests are passing.
    - Check if there are any issues with `release-blocker` labels.
-2. Determine the version number:
+2. **Determine the next version number**:
    - Compare the change to the last release and determine if the next release is going to be a major, minor, or a patch version.
    - Do not add any prefix or suffix to the version number (eg: `v0.0.1` :x:, `0.0.1` ✅). Leave it as a plain number.
    - Make sure to always have 3 components: major/minor/patch in the version number (eg: `2.33` ❌, `2.33.0` ✅).
-3. Make a release:
+3. **Make a release**:
    - Using GitHub WebUI: See [Creating a release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release).
 
      > Tip: First add a tag with the version number and click the `Auto-generate release notes`, which should fill other stuff automatically.
@@ -19,7 +19,7 @@
       0.0.1: status optimizations
       ```
      In `gh` cli, this can be set with `--title` flag.
-4. Monitor GitHub Actions and PyPI to confirm that they are built and uploaded correctly.
+4. **Monitor** GitHub Actions and PyPI to confirm that they are built and uploaded correctly.
 
 ### Post-release steps when releasing `dvc`
 * Brew guys seem to now update our package automatically, but please keep an eye on it [Homebrew/homebrew-core](https://github.com/Homebrew/homebrew-core/blob/master/Formula/dvc.rb)
