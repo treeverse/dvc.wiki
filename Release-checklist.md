@@ -8,11 +8,11 @@
    - Do not add any prefix or suffix to the version number/tag (eg: `v0.0.1` :x:, `0.0.1` ✅).
    - Make sure to always have 3 components: major/minor/patch in the version number/tag (eg: `2.33` ❌, `2.33.0` ✅).
 3. **Make a release**:
-   - Using GitHub WebUI: See [Creating a release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release).
+   - [Using GitHub WebUI](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release)
 
      > Tip: First add a tag and then, click the `Auto-generate release notes`, which should fill other stuff automatically.
 
-   - [Using `gh` cli](https://cli.github.com/manual/gh_release_create): `gh release create 1.0.0 --generate-notes -R iterative/<repo>`
+   - [Using `gh` CLI](https://cli.github.com/manual/gh_release_create):   `gh release create 1.0.0 --generate-notes -R iterative/<repo>`
    > If there's something interesting in the release, you can add that to the title so that users don't have to read all of the release notes.
 4. **Monitor** GitHub Actions and PyPI to confirm that they are built and uploaded correctly.
 
