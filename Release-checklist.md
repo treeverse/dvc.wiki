@@ -4,7 +4,7 @@
    - Make sure tests are passing.
    - Check if there are any issues with `release-blocker` labels.
 2. **Determine the next version number/tag**:
-   - Compare the change to the last release and determine if the next release is going to be a major, minor, or a patch version.
+   - Determine if the next release is going to be a major, minor, or a patch version.
    - Do not add any prefix or suffix to the version number/tag (eg: `v0.0.1` :x:, `0.0.1` ✅).
    - Make sure to always have 3 components: major/minor/patch in the version number/tag (eg: `2.33` ❌, `2.33.0` ✅).
 3. **Make a release**:
