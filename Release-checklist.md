@@ -10,7 +10,8 @@
 3. **Make a release**:
    - [Using GitHub WebUI](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release)
    - [Using `gh` CLI](https://cli.github.com/manual/gh_release_create):   `gh release create 1.0.0 --generate-notes -R iterative/<repo>`
-    > If there's something interesting in the release, you can add that to the title so that users don't have to read all of the release notes.
+    > If there's something interesting in the release, you can add that to the title so that users don't have to read all of the release notes. Use `--title <title>` if you are creating from a CLI.
+
 4. **Monitor** GitHub Actions and PyPI to confirm that they are built and uploaded correctly. Some packages may have their respective conda packages too, so please watch out for those too (they are automatically created by a bot, but might need manual merges).
 
 ### Post-release steps after releasing `dvc`
