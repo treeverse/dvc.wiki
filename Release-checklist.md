@@ -13,14 +13,14 @@
     > If there's something interesting in the release, you can add that to the title so that users don't have to read all of the release notes.
 4. **Monitor** GitHub Actions and PyPI to confirm that they are built and uploaded correctly. Some packages may have their respective conda packages too, so please watch out for those too (they are automatically created by a bot, but might need manual merges).
 
-### Post-release steps when releasing `dvc`
+### Post-release steps after releasing `dvc`
 * Brew guys seem to now update our package automatically, but please keep an eye on it [Homebrew/homebrew-core](https://github.com/Homebrew/homebrew-core/blob/master/Formula/dvc.rb)
 * Our bot will once a day check dvc github releases and will create a PR for [chocolatey-dvc](https://github.com/iterative/chocolatey-dvc), you will only need to merge it. Please keep an eye on the [package page](https://chocolatey.org/packages/dvc), since their test suite is flaky.
 * Conda bots will automatically create a PR in [dvc-feedstock](https://github.com/conda-forge/dvc-feedstock) when dvc is updated on pypi. Be sure to follow the instructions in the PR before merging it. For additional info see [conda maintenance](https://github.com/iterative/dvc/wiki/Maintenance-of-Anaconda-package-in-conda-forge-channel).
 * **After all packages in https://github.com/iterative/dvc-packages are deployed**, go to [iterative/lambda-latest-version](https://github.com/iterative/lambda-latest-version/pulls), and merge automatically genenerated PR. 
 * GHA will deploy deb/rpm to aws automatically.
 
-## Major version transitions in snap
+## Major version transitions in [`dvc-snap`](https://github.com/iterative/dvc-snap) package
 
 1. request a new channel version-prefix (aka track) at https://forum.snapcraft.io/t/track-request-for-dvc/17735 (e.g. `v2`)
     + otherwise attempting to `snapcraft release --channel=v2` will fail
