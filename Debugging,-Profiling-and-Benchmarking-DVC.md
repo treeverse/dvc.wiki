@@ -117,10 +117,10 @@ Also, please check [this small guide](https://stackoverflow.com/a/41070186/56931
 
 This requires [`viztracer`](https://viztracer.readthedocs.io/en/latest/installation.html) to be installed. 
 
-After that, you can use `--viztracer` flag on any of the DVC's commands, which will generate an output file in the form of `viztracer.dvc-XXX.json`. You can use the `--viztracer-depth` flag to customize the [Max Stack Depth](https://viztracer.readthedocs.io/en/stable/filter.html#max-stack-depth):
+After that, you can use `--viztracer` flag on any of the DVC's commands, which will generate an output file in the form of `viztracer.dvc-XXX.json`. You can use the `--viztracer-depth` flag to customize the [Max Stack Depth](https://viztracer.readthedocs.io/en/stable/filter.html#max-stack-depth) or `--viztracer-async` to [visualize async tasks as separate "threads"](https://viztracer.readthedocs.io/en/latest/concurrency.html#asyncio):
 
 ```console
-$ dvc status --viztracer --viztracer-depth 8
+$ dvc status --viztracer --viztracer-depth 8 --viztracer-async
 ```
 
 Similarly, you can use `dvc._debug.viztracer_profile` as a part of an API, when profiling small APIs.
