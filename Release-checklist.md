@@ -2,7 +2,8 @@
 
 1. **Check for blockers**:
    - Make sure tests are passing.
-   - Check if there are any issues with `release-blocker` labels.
+   - Check if there are any issues with [`release-blocker`](https://github.com/iterative/dvc/labels/release-blocker) labels.
+
 2. **Determine the next version number/tag**:
    - Determine if the next release is going to be a major, minor, or a patch version.
    - Do not add any prefix/suffix to the version number(eg: `v0.0.1` :x:, `0.0.1` ✅).
@@ -18,7 +19,7 @@
 * Brew guys seem to now update our package automatically, but please keep an eye on it [Homebrew/homebrew-core](https://github.com/Homebrew/homebrew-core/blob/master/Formula/dvc.rb)
 * Our bot will once a day check dvc github releases and will create a PR for [chocolatey-dvc](https://github.com/iterative/chocolatey-dvc), you will only need to merge it. Please keep an eye on the [package page](https://chocolatey.org/packages/dvc), since their test suite is flaky.
 * Conda bots will automatically create a PR in [dvc-feedstock](https://github.com/conda-forge/dvc-feedstock) when dvc is updated on pypi. Be sure to follow the instructions in the PR before merging it. For additional info see [conda maintenance](https://github.com/iterative/dvc/wiki/Maintenance-of-Anaconda-package-in-conda-forge-channel).
-* **After all packages in https://github.com/iterative/dvc-packages are deployed**, go to [iterative/lambda-latest-version](https://github.com/iterative/lambda-latest-version/pulls), and merge automatically genenerated PR. 
+* **After all packages in https://github.com/iterative/status#package-builders are deployed**, go to [iterative/lambda-latest-version](https://github.com/iterative/lambda-latest-version/pulls), and merge automatically genenerated PR. 
 * GHA will deploy deb/rpm to aws automatically.
 
 ## Major version transitions in [`dvc-snap`](https://github.com/iterative/dvc-snap) package
