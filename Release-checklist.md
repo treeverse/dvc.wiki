@@ -1,8 +1,11 @@
+[![DVC's release-blocker issues](https://img.shields.io/github/issues/iterative/dvc/release-blocker?label=release-blockers&logo=dvc)](https://github.com/iterative/dvc/labels/release-blocker)
+[![Tests](https://github.com/iterative/dvc/actions/workflows/tests.yaml/badge.svg)](https://github.com/iterative/dvc/actions/workflows/tests.yaml)
+
 ## Release checklist:
 
 1. **Check for blockers**:
    - Make sure tests are passing.
-   - Check if there are any issues with [`release-blocker`](https://github.com/iterative/dvc/labels/release-blocker) labels.
+   - Check if there are any issues with `release-blocker` labels.
 
 2. **Determine the next version number/tag**:
    - Determine if the next release is going to be a major, minor, or a patch version.
