@@ -51,4 +51,34 @@ This should create a `.vscode/launch.json` file similar to the following.
 
 3. From the "Run and Debug", run the appropriate debugger config ("Python: Remote Attach" in above).
 
+## Debugging daemon
+
+Using `debugpy`, you can attach subprocesses and forked processes to the debugger.
+First, follow the same steps as above.
+
+Then, copy the following snippet inside [`dvc.cli.main()`](https://github.com/iterative/dvc/blob/825c823a37fe91c03b1bfcd21037ea0085d6348d/dvc/cli/__init__.py#L149) function.
+
+```python
+import os
+
+if os.environ.get("DVC_DAEMON"):
+    import debugpy
+
+    debugpy.listen(5678) # change port if needed as per `launch.json`
+    debugpy.wait_for_client()  # blocks execution until client is attached
+
+    breakpoint()
+```
+
+If you are using subprocess-based daemons, it is better to copy that snippet in [`dvc/__init__.py`](https://github.com/iterative/dvc/blob/825c823a37fe91c03b1bfcd21037ea0085d6348d/dvc/__init__.py#L5), at the top-level before any `dvc` imports (forked process will copy all the modules so this will not work for them, so add inside `main()` in that case).
+
+Then, run any `dvc` command and let it complete. The daemon process is waiting for the debugger client to get attached. 
+```console
+export DVC_DAEMON_LOGFILE="logfile"
+dvc status -vv
+```
+
+In VSCode, from the "Run and Debug", run the appropriate debugger config ("Python: Remote Attach" in above). It should take you to the appropriate breakpoint. You can also add breakpoint in other places as you like.
+
+
 Happy debugging!!!
