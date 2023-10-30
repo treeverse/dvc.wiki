@@ -70,12 +70,12 @@ if os.environ.get("DVC_DAEMON"):
     breakpoint()
 ```
 
-Then, run any `dvc` command and let it complete. The daemon process should be waiting for the debugger client to get attached. 
+Then, run any `dvc` command and let it complete.
 ```console
-export DVC_DAEMON_LOGFILE="logfile"
 dvc status -vv
 ```
 
+The daemon process should be waiting for the debugger client to get attached. 
 In VSCode, from the "Run and Debug", run the appropriate debugger config ("Python: Remote Attach" in above). It should take you to the appropriate breakpoint. You can also add breakpoint in other places as you like.
 
 
