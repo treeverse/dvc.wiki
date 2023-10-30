@@ -56,7 +56,7 @@ This should create a `.vscode/launch.json` file similar to the following.
 Using `debugpy`, you can attach subprocesses and forked processes to the debugger.
 First, follow the same steps as above.
 
-Then, copy the following snippet inside [`dvc.cli.main()`](https://github.com/iterative/dvc/blob/825c823a37fe91c03b1bfcd21037ea0085d6348d/dvc/cli/__init__.py#L149) function.
+Then, copy the following snippet in [`dvc/__init__.py`](https://github.com/iterative/dvc/blob/825c823a37fe91c03b1bfcd21037ea0085d6348d/dvc/__init__.py#L5) function before any `dvc` imports.
 
 ```python
 import os
@@ -70,9 +70,7 @@ if os.environ.get("DVC_DAEMON"):
     breakpoint()
 ```
 
-If you are using subprocess-based daemons, it is better to copy that snippet in [`dvc/__init__.py`](https://github.com/iterative/dvc/blob/825c823a37fe91c03b1bfcd21037ea0085d6348d/dvc/__init__.py#L5), at the top-level before any `dvc` imports (forked process will copy all the modules so this will not work for them, so add inside `main()` in that case).
-
-Then, run any `dvc` command and let it complete. The daemon process is waiting for the debugger client to get attached. 
+Then, run any `dvc` command and let it complete. The daemon process should be waiting for the debugger client to get attached. 
 ```console
 export DVC_DAEMON_LOGFILE="logfile"
 dvc status -vv
