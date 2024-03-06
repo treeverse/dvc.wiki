@@ -24,3 +24,13 @@
 * Conda bots will automatically create a PR in [dvc-feedstock](https://github.com/conda-forge/dvc-feedstock) when dvc is updated on pypi. Be sure to follow the instructions in the PR before merging it. For additional info see [conda maintenance](https://github.com/iterative/dvc/wiki/Maintenance-of-Anaconda-package-in-conda-forge-channel).
 * **After all packages in https://github.com/iterative/status#package-builders are deployed**, go to [iterative/lambda-latest-version](https://github.com/iterative/lambda-latest-version/pulls), and merge automatically genenerated PR. Also look for an update PR in [iterative/dvc.org](https://github.com/iterative/dvc.org/pulls?q=is%3Apr+author%3Aapp%2Fgithub-actions+dvc) which is used for download links, and merge them.
 * GHA will deploy deb/rpm to aws automatically.
+
+
+### Release script for DVC
+
+```bash
+#! /bin/sh
+
+gh release create 1.0.0 --generate-notes -R iterative/dvc
+gh repo list iterative --topic dvc-pkg-builder --json name --jq ".[].name" | xargs -I{} gh workflow run update.yaml -R iterative/{}
+```
