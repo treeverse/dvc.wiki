@@ -31,6 +31,6 @@
 ```bash
 #! /bin/sh
 
-gh release create 1.0.0 --generate-notes -R iterative/dvc
+gh release create $1 --generate-notes -R iterative/dvc
 gh repo list iterative --topic dvc-pkg-builder --json name --jq ".[].name" | xargs -I{} gh workflow run update.yaml -R iterative/{}
 ```
