@@ -34,3 +34,7 @@
 gh release create $1 --generate-notes -R iterative/dvc
 gh repo list iterative --topic dvc-pkg-builder --json name --jq ".[].name" | xargs -I{} gh workflow run update.yaml -R iterative/{}
 ```
+
+```console
+./release-dvc.sh 3.1.0
+```
