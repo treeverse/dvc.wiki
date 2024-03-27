@@ -44,7 +44,7 @@ You could alternatively use `pdb` or `breakpoint()` in your code itself.
 
 
 ### Printing stack
-With `—show-stack`/`—ss` flag, you can inspect what dvc is doing at the time, with Ctrl + T on macOS and Ctrl + \ on Linux. It will print a stack-frame of the main thread. It might be useful for debugging when dvc freezes or hangs. Not available on Windows.
+With `—show-stack`/`—ss` flag, you can inspect what dvc is doing at the time, with <kbd>Ctrl</kbd> + <kbd>T</kbd> on macOS and <kbd>Ctrl</kbd> + <kbd>\\</kbd> on Linux. It will print a stack-frame of the main thread. It might be useful for debugging when dvc freezes or hangs. Not available on Windows.
 
 You can use `dvc._debug.show_stack()` context manager in Python APIs if you want the same behavior.
 
