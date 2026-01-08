@@ -1,6 +1,7 @@
 # Machine management
 
-_Note: This is documentation for an experimental feature which is under active development, it should not be used in production environments._
+> [!WARNING]  
+> This documentation exists for historical reference; the feature is no longer supported in DVC.
 
 `dvc machine` provides a set of DVC commands for provisioning and managing remote machines which will eventually be used for executing DVC experiments.
 
