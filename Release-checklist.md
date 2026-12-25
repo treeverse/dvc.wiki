@@ -1,5 +1,5 @@
-[![DVC's release-blocker issues](https://img.shields.io/github/issues/iterative/dvc/release-blocker?label=release-blockers&logo=dvc)](https://github.com/iterative/dvc/labels/release-blocker)
-[![Tests](https://github.com/iterative/dvc/actions/workflows/tests.yaml/badge.svg)](https://github.com/iterative/dvc/actions/workflows/tests.yaml)
+[![DVC's release-blocker issues](https://img.shields.io/github/issues/treeverse/dvc/release-blocker?label=release-blockers&logo=dvc)](https://github.com/treeverse/dvc/labels/release-blocker)
+[![Tests](https://github.com/treeverse/dvc/actions/workflows/tests.yaml/badge.svg)](https://github.com/treeverse/dvc/actions/workflows/tests.yaml)
 
 ## Release checklist:
 
@@ -20,9 +20,9 @@
 
 ### Post-release steps after releasing `dvc`
 * Brew guys seem to now update our package automatically, but please keep an eye on it [Homebrew/homebrew-core](https://github.com/Homebrew/homebrew-core/blob/master/Formula/dvc.rb)
-* Our bot will once a day check dvc github releases and will create a PR for [chocolatey-dvc](https://github.com/iterative/chocolatey-dvc), you will only need to merge it. Please keep an eye on the [package page](https://chocolatey.org/packages/dvc), since their test suite is flaky.
+* Our bot will once a day check dvc github releases and will create a PR for [chocolatey-dvc](https://github.com/treeverse/chocolatey-dvc), you will only need to merge it. Please keep an eye on the [package page](https://chocolatey.org/packages/dvc), since their test suite is flaky.
 * Conda bots will automatically create a PR in [dvc-feedstock](https://github.com/conda-forge/dvc-feedstock) when dvc is updated on pypi. Be sure to follow the instructions in the PR before merging it. For additional info see [conda maintenance](https://github.com/iterative/dvc/wiki/Maintenance-of-Anaconda-package-in-conda-forge-channel).
-* **After all packages in https://github.com/iterative/status#package-builders are deployed**, go to [iterative/lambda-latest-version](https://github.com/iterative/lambda-latest-version/pulls), and merge automatically genenerated PR. Also look for an update PR in [iterative/dvc.org](https://github.com/iterative/dvc.org/pulls?q=is%3Apr+author%3Aapp%2Fgithub-actions+dvc) which is used for download links, and merge them.
+* **After all packages in https://github.com/treeverse/dvc-status#package-builders are deployed**, go to [treeverse/analytics.dvc.org](https://github.com/treeverse/updater.dvc.org/pulls), and merge automatically genenerated PR. Also look for an update PR in [treeverse/dvc.org](https://github.com/treeverse/dvc.org/pulls?q=is%3Apr+author%3Aapp%2Fgithub-actions+dvc) which is used for download links, and merge them.
 * GHA will deploy deb/rpm to aws automatically.
 
 
@@ -36,8 +36,8 @@ if [ $# -eq 0 ]; then
     exit 1
 fi
 
-gh release create $1 --generate-notes -R iterative/dvc
-gh repo list iterative --topic dvc-pkg-builder --json name --jq ".[].name" | xargs -I{} gh workflow run update.yaml -R iterative/{}
+gh release create $1 --generate-notes -R treeverse/dvc
+gh repo list treeverse --topic dvc-pkg-builder --json name --jq ".[].name" | xargs -I{} gh workflow run update.yaml -R treeverse/{}
 ```
 
 ```console
